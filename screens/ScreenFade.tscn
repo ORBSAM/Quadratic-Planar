@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://24teu2lx3u8q"]
 
-[node name="ScreenFade" type="Control" unique_id=866856977]
-layout_mode = 3
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1997317312]
+
+[node name="GreyFade" type="ColorRect" parent="." unique_id=194908390]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.2509804, 0.2509804, 0.2509804, 0.5019608)

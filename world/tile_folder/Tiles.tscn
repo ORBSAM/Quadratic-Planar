@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://pgi4wlwjm8si"]
+
+[ext_resource type="Script" uid="uid://diossm2sggvwu" path="res://world/tile_folder/TileRules.gd" id="1_ma7x0"]
+[ext_resource type="Shader" uid="uid://ca7e68w5d2px7" path="res://world/tile_shader/TileShader.gdshader" id="2_2qj86"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_aqe1g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bet16"]
+render_priority = 0
+shader = ExtResource("2_2qj86")
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.646029, 0.646029, 0.646029, 1)
+shader_parameter/line_width = 0.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_yg5ta"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3vkfr"]
+render_priority = 0
+shader = ExtResource("2_2qj86")
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.51403016, 0.64055604, 1, 1)
+shader_parameter/line_width = 0.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_e270b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xfo6b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ld68q"]
+render_priority = 0
+shader = ExtResource("2_2qj86")
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.900279, 0.14276716, 0, 1)
+shader_parameter/line_width = 0.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_bytyy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mrh6r"]
+render_priority = 0
+shader = ExtResource("2_2qj86")
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.967866, 0.45092142, 0.5979441, 1)
+shader_parameter/line_width = 0.03
+
+[node name="Node3D" type="Node3D" unique_id=2045313124]
+script = ExtResource("1_ma7x0")
+
+[node name="Normal" type="MeshInstance3D" parent="." unique_id=580696236]
+mesh = SubResource("BoxMesh_aqe1g")
+surface_material_override/0 = SubResource("ShaderMaterial_bet16")
+
+[node name="Ice" type="MeshInstance3D" parent="." unique_id=1784364045]
+mesh = SubResource("BoxMesh_yg5ta")
+surface_material_override/0 = SubResource("ShaderMaterial_3vkfr")
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=1886004031]
+mesh = SubResource("BoxMesh_e270b")
+
+[node name="Hazard" type="MeshInstance3D" parent="." unique_id=175234433]
+mesh = SubResource("BoxMesh_xfo6b")
+surface_material_override/0 = SubResource("ShaderMaterial_ld68q")
+
+[node name="Exit" type="MeshInstance3D" parent="." unique_id=766653183]
+mesh = SubResource("BoxMesh_bytyy")
+surface_material_override/0 = SubResource("ShaderMaterial_mrh6r")

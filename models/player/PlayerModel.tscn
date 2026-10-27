@@ -1,5 +1,49 @@
 [gd_scene format=3 uid="uid://c6u08d01mvmlh"]
 
-[node name="Node3D" type="Node3D" unique_id=196496326]
+[ext_resource type="Script" uid="uid://p585mbjjiqqt" path="res://models/player/PlayerController.gd" id="1_r5c1u"]
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1938953502]
+[sub_resource type="BoxShape3D" id="BoxShape3D_aqe1g"]
+size = Vector3(1.0604248, 1.0287628, 1.0537109)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72phl"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(4.2114408e-07, 0, 0.30071336, 1)
+grow = true
+grow_amount = 0.05
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg5ta"]
+next_pass = SubResource("StandardMaterial3D_72phl")
+albedo_color = Color(0.56115, 0.7044724, 1, 1)
+metallic = 0.96
+metallic_specular = 0.53
+roughness = 0.35
+heightmap_scale = 4.72
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(4.2114408e-07, 0, 0.30071336, 1)
+stencil_outline_thickness = 0.05
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5c1u"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1986776110 groups=["Player"]]
+script = ExtResource("1_r5c1u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=880499121]
+shape = SubResource("BoxShape3D_aqe1g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=222819171]
+material_override = SubResource("StandardMaterial3D_yg5ta")
+material_overlay = SubResource("StandardMaterial3D_yg5ta")
+mesh = SubResource("BoxMesh_r5c1u")
+
+[node name="CheckMovement" type="RayCast3D" parent="." unique_id=588032113]
+target_position = Vector3(0, 0, 0)
+collide_with_areas = true
+debug_shape_custom_color = Color(0.52324075, 0.16515988, 0.5236809, 1)
+debug_shape_thickness = 5

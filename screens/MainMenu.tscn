@@ -1,9 +1,109 @@
 [gd_scene format=3 uid="uid://b6dywpjmqiijx"]
 
-[node name="MainMenu" type="Control" unique_id=1714070505]
+[ext_resource type="Script" uid="uid://bsnmxjw4kj4fr" path="res://screens/ButtonLogic.gd" id="1_obox7"]
+[ext_resource type="Shader" uid="uid://b6b386hikyhmd" path="res://UI/shaders/BubbleUI.gdshader" id="1_r2nfi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tder3"]
+shader = ExtResource("1_r2nfi")
+shader_parameter/tint = Color(0.75, 0.88, 1, 1)
+shader_parameter/ink = Color(0.1, 0.15, 0.3, 1)
+shader_parameter/refract_strength = 0.03
+shader_parameter/rim_power = 3.0
+shader_parameter/iridescence = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mbnhl"]
+shader = ExtResource("1_r2nfi")
+shader_parameter/tint = Color(0.75, 0.88, 1, 1)
+shader_parameter/ink = Color(0.1, 0.15, 0.3, 1)
+shader_parameter/refract_strength = 0.03
+shader_parameter/rim_power = 3.0
+shader_parameter/iridescence = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3btt"]
+shader = ExtResource("1_r2nfi")
+shader_parameter/tint = Color(0.75, 0.88, 1, 1)
+shader_parameter/ink = Color(0.1, 0.15, 0.3, 1)
+shader_parameter/refract_strength = 0.03
+shader_parameter/rim_power = 3.0
+shader_parameter/iridescence = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r2nfi"]
+shader = ExtResource("1_r2nfi")
+shader_parameter/tint = Color(0.75, 0.88, 1, 1)
+shader_parameter/ink = Color(0.1, 0.15, 0.3, 1)
+shader_parameter/refract_strength = 0.03
+shader_parameter/rim_power = 3.0
+shader_parameter/iridescence = 0.4
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2027818581]
+
+[node name="Control" type="Control" parent="." unique_id=1705293205]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1341569492]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Start" type="Button" parent="Control/VBoxContainer" unique_id=1153852646]
+material = SubResource("ShaderMaterial_tder3")
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+script = ExtResource("1_obox7")
+
+[node name="ColorRect" type="ColorRect" parent="Control/VBoxContainer/Start" unique_id=910791617]
+material = SubResource("ShaderMaterial_mbnhl")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Quit" type="Button" parent="Control/VBoxContainer" unique_id=1884081268]
+material = SubResource("ShaderMaterial_tder3")
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+script = ExtResource("1_obox7")
+
+[node name="ColorRect" type="ColorRect" parent="Control/VBoxContainer/Quit" unique_id=2056704706]
+material = SubResource("ShaderMaterial_t3btt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Credits" type="Button" parent="Control/VBoxContainer" unique_id=1182044814]
+material = SubResource("ShaderMaterial_tder3")
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+script = ExtResource("1_obox7")
+
+[node name="ColorRect" type="ColorRect" parent="Control/VBoxContainer/Credits" unique_id=918611023]
+material = SubResource("ShaderMaterial_r2nfi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
