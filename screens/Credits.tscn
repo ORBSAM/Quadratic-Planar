@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cmql1k0itbmwh"]
 
+[ext_resource type="Theme" uid="uid://csqs6yauugajs" path="res://UI/themes/UI_buttons_theme.tres" id="1_8ga8i"]
+[ext_resource type="PackedScene" uid="uid://dx40tpw5ybwhd" path="res://screens/BubbleBackground.tscn" id="2_52jsi"]
+
 [node name="Credits" type="Control" unique_id=944153012]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +10,35 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=253077613]
+
+[node name="Credits" type="Label" parent="CanvasLayer" unique_id=38982123]
+custom_minimum_size = Vector2(600, 0)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_right = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Quit" type="Button" parent="CanvasLayer" unique_id=1995235]
+custom_minimum_size = Vector2(50, 50)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -61.0
+offset_right = -16.0
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("1_8ga8i")
+text = "SKIP
+"
+
+[node name="BubbleBackground" parent="." unique_id=2158911 instance=ExtResource("2_52jsi")]

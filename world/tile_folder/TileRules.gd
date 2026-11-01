@@ -1,11 +1,13 @@
 class_name TileRules
 
 const RULES := {
-	&"normal": {},
-	&"ice":    {"slide": true},
-	&"hazard": {"deadly": true},
-	&"exit":   {"exit": true},
-	&"wall":   {"solid": true},
+	&"Normal": {},
+	&"Ice":    {"slide": true},
+	&"Hazard": {"deadly": true},
+	&"Exit":   {"exit": true},
+	&"Wall":   {"solid": true},
+	&"LazerBlock": {"solid": true},
+	&"Spike": {"deadly": true}
 }
 
 static func get_rule(tile_name: StringName) -> Dictionary:

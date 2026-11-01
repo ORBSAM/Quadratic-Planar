@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://kpf74ddsu7wv"]
+
+[ext_resource type="Shader" uid="uid://cha2tgxkw22xd" path="res://world/tile_shader/LaserShader.gdshader" id="1_f4mr6"]
+[ext_resource type="Script" uid="uid://bi0vabjqu0pel" path="res://world/tile_folder/EmitterLogic.gd" id="1_p5h8u"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p5h8u"]
+radius = 0.12060547
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gusju"]
+render_priority = 0
+shader = ExtResource("1_f4mr6")
+shader_parameter/core_color = Color(1, 1, 1, 1)
+shader_parameter/glow_color = Color(1, 0.15, 0.2, 1)
+shader_parameter/intensity = 3.0
+shader_parameter/pulse_speed = 12.0
+shader_parameter/flicker = 0.12
+
+[node name="LazerEmitter" type="Node3D" unique_id=2048856995]
+script = ExtResource("1_p5h8u")
+
+[node name="Lazer" type="MeshInstance3D" parent="." unique_id=894311393 groups=["Lazers"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_p5h8u")
+surface_material_override/0 = SubResource("ShaderMaterial_gusju")

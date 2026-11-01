@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Quadratic Planar"
-run/main_scene="uid://bhf6sghvqwpy1"
+run/main_scene="uid://b1phla273eiuy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -29,6 +29,9 @@ window/stretch/aspect="expand"
 [global_group]
 
 Player="player group; makes finding the player easier"
+Lazers=""
+Level=""
+Bubbles="Global group for bubbles"
 
 [input]
 
@@ -71,3 +74,10 @@ Down={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[shader_globals]
+
+Toon={
+"type": "float",
+"value": 0.0
+}

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bmyg2pouotxk1"]
+
+[ext_resource type="Script" uid="uid://bs8ut40wrj7x3" path="res://models/WorldBubble.gd" id="1_105h1"]
+[ext_resource type="Shader" uid="uid://cvak8qbuglhij" path="res://models/model_shaders/BubbleShader.gdshader" id="2_v6jvi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_105h1"]
+render_priority = 0
+shader = ExtResource("2_v6jvi")
+shader_parameter/tint = Color(0.8, 0.92, 1, 1)
+shader_parameter/base_alpha = 0.04
+shader_parameter/rim_alpha = 0.7
+shader_parameter/iridescence = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aqe1g"]
+
+[node name="Area3D" type="Area3D" unique_id=24064615]
+collision_layer = 3
+script = ExtResource("1_105h1")
+
+[node name="SphereMesh" type="CSGSphere3D" parent="." unique_id=186839333]
+material = SubResource("ShaderMaterial_105h1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1566491720]
+shape = SubResource("SphereShape3D_aqe1g")

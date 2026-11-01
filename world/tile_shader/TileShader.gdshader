@@ -1,5 +1,7 @@
 shader_type spatial;
 
+global uniform float Toon;
+
 uniform vec4 paper_color : source_color = vec4(0.96, 0.95, 0.90, 1.0);
 uniform vec4 line_color  : source_color = vec4(0.35, 0.55, 0.80, 1.0);
 uniform vec4 tint        : source_color = vec4(1.0);
@@ -24,4 +26,13 @@ void fragment() {
 	}
 	ALBEDO = base;
 	ROUGHNESS = 1.0;
+}
+
+void light() {
+	float ndl = dot(NORMAL, LIGHT);
+	// 3-band ramp with crisp edges
+	float toon = smoothstep(0.0, 0.02, ndl) * 0.45
+	           + smoothstep(0.45, 0.47, ndl) * 0.55;
+	float soft = clamp(ndl, 0.0, 1.0);
+	DIFFUSE_LIGHT += mix(soft, toon, Toon) * LIGHT_COLOR * ATTENUATION / PI;
 }

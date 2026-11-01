@@ -1,35 +1,31 @@
 [gd_scene format=3 uid="uid://c6u08d01mvmlh"]
 
 [ext_resource type="Script" uid="uid://p585mbjjiqqt" path="res://models/player/PlayerController.gd" id="1_r5c1u"]
+[ext_resource type="Shader" uid="uid://bcy7sw00g1dg3" path="res://models/model_shaders/PlayerBlueprintPass.gdshader" id="2_36fba"]
+[ext_resource type="Shader" uid="uid://bvr12its6jcbv" path="res://models/model_shaders/PlayerBlueprint.gdshader" id="2_a3j88"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aqe1g"]
 size = Vector3(1.0604248, 1.0287628, 1.0537109)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72phl"]
-render_priority = 1
-transparency = 1
-shading_mode = 0
-albedo_color = Color(4.2114408e-07, 0, 0.30071336, 1)
-grow = true
-grow_amount = 0.05
-stencil_mode = 3
-stencil_flags = 1
-stencil_compare = 5
-metadata/_stencil_owned = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg5ta"]
-next_pass = SubResource("StandardMaterial3D_72phl")
-albedo_color = Color(0.56115, 0.7044724, 1, 1)
-metallic = 0.96
-metallic_specular = 0.53
-roughness = 0.35
-heightmap_scale = 4.72
-stencil_mode = 1
-stencil_flags = 2
-stencil_color = Color(4.2114408e-07, 0, 0.30071336, 1)
-stencil_outline_thickness = 0.05
-
 [sub_resource type="BoxMesh" id="BoxMesh_r5c1u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a3j88"]
+render_priority = 0
+shader = ExtResource("2_36fba")
+shader_parameter/outline_color = Color(0.02, 0.08, 0.22, 1)
+shader_parameter/grow = 1.07
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6ip1"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_a3j88")
+shader = ExtResource("2_a3j88")
+shader_parameter/fill_color = Color(0.05, 0.22, 0.55, 1)
+shader_parameter/line_color = Color(0.85, 0.93, 1, 1)
+shader_parameter/half_size = 0.5
+shader_parameter/edge_width = 0.045
+shader_parameter/grid_div = 4.0
+shader_parameter/grid_width = 0.02
+shader_parameter/grid_strength = 0.35
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1986776110 groups=["Player"]]
 script = ExtResource("1_r5c1u")
@@ -38,11 +34,12 @@ script = ExtResource("1_r5c1u")
 shape = SubResource("BoxShape3D_aqe1g")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=222819171]
-material_override = SubResource("StandardMaterial3D_yg5ta")
-material_overlay = SubResource("StandardMaterial3D_yg5ta")
 mesh = SubResource("BoxMesh_r5c1u")
+surface_material_override/0 = SubResource("ShaderMaterial_m6ip1")
 
 [node name="CheckMovement" type="RayCast3D" parent="." unique_id=588032113]
+visible = false
+enabled = false
 target_position = Vector3(0, 0, 0)
 collide_with_areas = true
 debug_shape_custom_color = Color(0.52324075, 0.16515988, 0.5236809, 1)

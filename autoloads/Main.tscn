@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b1phla273eiuy"]
+
+[ext_resource type="Script" uid="uid://ubmybx4h774t" path="res://autoloads/Main.gd" id="1_6dnki"]
+[ext_resource type="PackedScene" uid="uid://b6dywpjmqiijx" path="res://screens/MainMenu.tscn" id="2_vstaa"]
+
+[node name="Node" type="Node" unique_id=986405214]
+script = ExtResource("1_6dnki")
+menu_scene = ExtResource("2_vstaa")
+
+[node name="LevelHolder" type="Node3D" parent="." unique_id=1995035507]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1149378998]

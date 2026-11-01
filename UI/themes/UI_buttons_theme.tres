@@ -1,0 +1,35 @@
+[gd_resource type="Theme" format=3 uid="uid://csqs6yauugajs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8oe5q"]
+bg_color = Color(1.3837591e-07, 0.13736895, 0.137369, 0.03529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oif7t"]
+bg_color = Color(0.050827175, 0.26506072, 0.9999065, 0.03529412)
+shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
+shadow_size = 2
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y338e"]
+bg_color = Color(0.5629962, 0.7039251, 1, 0.03529412)
+shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
+shadow_size = 2
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2nfi"]
+bg_color = Color(0.388552, 0.5769048, 0.99999446, 0.03529412)
+shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
+shadow_size = 2
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gy56q"]
+bg_color = Color(0.69041634, 0.7934268, 1, 0.03529412)
+shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
+shadow_size = 2
+shadow_offset = Vector2(5, 5)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxFlat_8oe5q")
+Button/styles/focus = SubResource("StyleBoxFlat_oif7t")
+Button/styles/hover = SubResource("StyleBoxFlat_y338e")
+Button/styles/normal = SubResource("StyleBoxFlat_r2nfi")
+Button/styles/pressed = SubResource("StyleBoxFlat_gy56q")

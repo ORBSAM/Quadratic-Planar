@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://b1gj76nxmp4me"]
+
+[ext_resource type="Theme" uid="uid://csqs6yauugajs" path="res://UI/themes/UI_buttons_theme.tres" id="1_v8e52"]
+
+[node name="OptionsScreen" type="Control" unique_id=1282185404]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=590956842]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=2123469325]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.16862746)
+
+[node name="Buttons" type="VBoxContainer" parent="CanvasLayer" unique_id=801995634]
+custom_minimum_size = Vector2(100, 0)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -79.5
+offset_right = 79.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/Buttons" unique_id=1006392575]
+layout_mode = 2
+text = "OPTIONS"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Audio" type="Label" parent="CanvasLayer/Buttons" unique_id=1668695481]
+layout_mode = 2
+text = "AUDIO"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Buttons/Audio" unique_id=163671018]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.041
+anchor_top = 0.5
+anchor_right = 1.041
+anchor_bottom = 0.5
+offset_left = -0.018997192
+offset_top = -11.5
+offset_right = 239.981
+offset_bottom = 10.5
+
+[node name="SFX" type="Label" parent="CanvasLayer/Buttons" unique_id=414516925]
+layout_mode = 2
+text = "SFX"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Buttons/SFX" unique_id=85824518]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.041
+anchor_top = 0.5
+anchor_right = 1.041
+anchor_bottom = 0.5
+offset_left = -0.018997192
+offset_top = -11.5
+offset_right = 239.981
+offset_bottom = 10.5
+
+[node name="Shader" type="Label" parent="CanvasLayer/Buttons" unique_id=1187034338]
+layout_mode = 2
+text = "SHADER"
+
+[node name="ShaderB" type="CheckBox" parent="CanvasLayer/Buttons/Shader" unique_id=750674670]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.085
+anchor_top = -0.565
+anchor_right = 1.085
+anchor_bottom = -0.565
+offset_left = -8.014999
+offset_top = 7.995
+offset_right = 21.985
+offset_bottom = 38.995
+
+[node name="Quit" type="Button" parent="CanvasLayer/Buttons" unique_id=925662428]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("1_v8e52")
+text = "QUIT"
