@@ -5,16 +5,11 @@
 [ext_resource type="Script" uid="uid://b4vtqbjdg1xfr" path="res://world/CameraScript.gd" id="3_3woh1"]
 [ext_resource type="PackedScene" uid="uid://kpf74ddsu7wv" path="res://world/tile_folder/LazerEmitter.tscn" id="3_7kpir"]
 [ext_resource type="Shader" uid="uid://cha2tgxkw22xd" path="res://world/tile_shader/LaserShader.gdshader" id="4_6rofe"]
+[ext_resource type="Environment" uid="uid://bv1bhys4ephb3" path="res://world/WorldEnvironment.tres" id="4_k1bp8"]
 [ext_resource type="Shader" uid="uid://ca7e68w5d2px7" path="res://world/tile_shader/TileShader.gdshader" id="5_3woh1"]
 [ext_resource type="Script" uid="uid://8imidvwn1n6y" path="res://world/levels/HintLabel.gd" id="6_3woh1"]
 [ext_resource type="Script" uid="uid://blhl2okv52ofy" path="res://world/levels/BubbleSpawner.gd" id="7_n6iap"]
 [ext_resource type="PackedScene" uid="uid://bmyg2pouotxk1" path="res://models/WorldBubble.tscn" id="8_xxxdy"]
-
-[sub_resource type="Environment" id="Environment_wwshq"]
-background_mode = 3
-ambient_light_color = Color(0.6839613, 0.7890423, 1, 1)
-tonemap_mode = 2
-glow_enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xbmlj"]
 render_priority = 0
@@ -250,7 +245,7 @@ player_scene = ExtResource("2_6rofe")
 laser_emitter_scene = ExtResource("3_7kpir")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1852191351]
-environment = SubResource("Environment_wwshq")
+environment = ExtResource("4_k1bp8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2108179293]
 transform = Transform3D(1, 0, 0, 0, 0.05154857, 0.9986705, 0, -0.9986705, 0.05154857, 0, 16.992832, 5.1378164)
