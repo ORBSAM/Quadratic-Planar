@@ -1,23 +1,31 @@
 # bubble_backdrop.gd
-extends CanvasLayer
+extends Node
 
-@export var bubble_shader: Shader = preload("res://UI/shaders/Bubble.gdshader")        # the translucent canvas_item shader
+@export var bubble_shader: Shader = preload("res://UI/shaders/Bubble.gdshader")
 @export var max_bubbles := 14
 @export var pop_on_hover := false
 
 @onready var bubbles: Control = $Bubbles
 
+var _timer: Timer
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # keep floating while the game is paused
-	var timer := Timer.new()
-	timer.wait_time = 0.6
-	timer.timeout.connect(_spawn)
-	add_child(timer)
-	timer.start()
+	_timer = Timer.new()
+	_timer.wait_time = 0.6
+	_timer.timeout.connect(_spawn)            # fires with no args, so scatter defaults to false
+	add_child(_timer)
+	_timer.start()
 	for i in 6:
 		_spawn(true)
 
+func _exit_tree() -> void:
+	if _timer:
+		_timer.stop()
+
 func _spawn(scatter := false) -> void:
+	if not is_inside_tree() or not is_instance_valid(bubbles) or bubbles.is_queued_for_deletion():
+		return
 	if bubbles.get_child_count() >= max_bubbles:
 		return
 	var view := get_viewport().get_visible_rect().size

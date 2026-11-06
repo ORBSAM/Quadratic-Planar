@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bg57vpx4d1ikw"]
 
+[ext_resource type="Script" uid="uid://2dmqs7gt4q0v" path="res://screens/code/SavesScreen.gd" id="1_dia5a"]
+
 [node name="Control" type="Control" unique_id=1430682121]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_dia5a")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=598946458]
 
@@ -18,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.16862746)
 
-[node name="Saves" type="GridContainer" parent="CanvasLayer" unique_id=1224041827]
+[node name="Grid" type="GridContainer" parent="CanvasLayer" unique_id=1224041827]
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 55.0
@@ -28,11 +31,11 @@ offset_bottom = 488.0
 grow_horizontal = 2
 columns = 3
 
-[node name="SaveIcon" type="TextureRect" parent="CanvasLayer/Saves" unique_id=1992968395]
+[node name="SaveIcon" type="TextureRect" parent="CanvasLayer/Grid" unique_id=1992968395]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Information" type="Label" parent="CanvasLayer/Saves/SaveIcon" unique_id=1946749625]
+[node name="Information" type="Label" parent="CanvasLayer/Grid/SaveIcon" unique_id=1946749625]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -45,3 +48,17 @@ offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "TITLE / TIMESTAMP"
+
+[node name="Back" type="Button" parent="CanvasLayer" unique_id=1397685311]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -61.0
+offset_top = -42.0
+offset_right = -27.0
+offset_bottom = -13.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "BACK"

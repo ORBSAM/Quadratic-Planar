@@ -17,6 +17,9 @@ shader_parameter/flicker = 0.12
 
 [node name="LazerEmitter" type="Node3D" unique_id=2048856995]
 script = ExtResource("1_p5h8u")
+max_cells = null
+on_time = null
+off_time = null
 
 [node name="Lazer" type="MeshInstance3D" parent="." unique_id=894311393 groups=["Lazers"]]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

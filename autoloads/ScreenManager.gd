@@ -1,0 +1,97 @@
+# screen_manager.gd (autoload "ScreenManager")
+extends CanvasLayer
+
+signal emptied   # fires the moment the last screen starts closing
+
+const BACKDROP := preload("res://screens/BubbleBackground.tscn")   # adjust path
+const FADE := 0.25
+
+const PAPER := Color("#E4E7EA")
+const BASE_ALPHA := {&"menu": 1.0, &"game": 0.9}   
+# game: faint hint of the level, menu: fully opaque
+
+
+var _stack: Array[Dictionary] = []
+var _busy := false
+
+var context: StringName:
+	get: return _stack.back().context if not _stack.is_empty() else &""
+
+func _ready() -> void:
+	layer = 50
+	process_mode = Node.PROCESS_MODE_ALWAYS   # works while the game is paused
+
+func is_open() -> bool:
+	return not _stack.is_empty()
+
+func open(scene: PackedScene, ctx: StringName = &"menu") -> void:
+	if scene == null:
+		push_error("ScreenManager.open: scene is null")
+		return
+	var shell := Control.new()
+	shell.process_mode = Node.PROCESS_MODE_ALWAYS
+	shell.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shell.mouse_filter = Control.MOUSE_FILTER_STOP
+	shell.modulate.a = 0.0
+
+	var base := ColorRect.new()
+	base.color = Color(PAPER, BASE_ALPHA.get(ctx, 1.0))
+	base.set_anchors_preset(Control.PRESET_FULL_RECT)
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shell.add_child(base)
+	shell.add_child(BACKDROP.instantiate())
+	var screen := scene.instantiate()
+	shell.add_child(screen)
+	screen.move_to_front()
+	if screen is Control:
+		screen.mouse_filter = Control.MOUSE_FILTER_IGNORE   # don't block bubble popping
+	add_child(shell)
+
+	var below = _stack.back() if not _stack.is_empty() else null
+	_stack.push_back({"shell": shell, "context": ctx})
+
+	var tw := shell.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(shell, "modulate:a", 1.0, FADE)
+	await tw.finished
+	if below and is_instance_valid(below.shell):
+		below.shell.visible = false
+
+func close() -> void:
+	if _stack.is_empty():
+		return
+	var top: Dictionary = _stack.pop_back()
+	if _stack.is_empty():
+		emptied.emit()
+	else:
+		_stack.back().shell.visible = true
+	var shell: Control = top.shell
+	shell.mouse_filter = Control.MOUSE_FILTER_IGNORE   # stop eating clicks while fading out
+	var tw := shell.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(shell, "modulate:a", 0.0, FADE)
+	await tw.finished
+	shell.queue_free()
+
+func close_all() -> void:
+	for e in _stack:
+		e.shell.queue_free()
+	_stack.clear()
+	emptied.emit()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and is_open():
+		print("--- click at ", event.position, "  shells in stack: ", _stack.size())
+		_dump(_stack.back().shell, 0)
+
+func _dump(n: Node, depth: int) -> void:
+	var line := "  ".repeat(depth) + n.name + " (" + n.get_class() + ")"
+	if n is Control:
+		line += "  rect=" + str(n.get_global_rect()) + " filter=" + str(n.mouse_filter) + " visible=" + str(n.is_visible_in_tree())
+	line += "  process=" + str(n.process_mode)
+	print(line)
+	for c in n.get_children():
+		_dump(c, depth + 1)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_open() and event.is_action_pressed("ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()

@@ -4,50 +4,152 @@ extends Node3D
 @export var player_scene: PackedScene
 @export var laser_emitter_scene: PackedScene
 
+# idk why we have both but here we are
 @onready var floor_map: GridMap = $Floor
+@onready var main_map: GridMap = $Floor
+@onready var realm_map: GridMap = get_node_or_null("RealmFloor")
+@onready var world_env: WorldEnvironment = $WorldEnvironment
+@export var realm_env: Environment
+
 @onready var spawn: Marker3D = $PlayerSpawn
 @export var spawn_player := true
-const FLOOR_Y := -1
+
+@export var realm_cell_offset := Vector3i(0, -10, 0)
+@export var min_y := -40
+@export var max_y := 20
 
 @export var is_tutorial := false
 @export var allow_reload := true   # the HUD reads this
 
+# are we in the regular realm or the shadow realm?
+signal realm_changed(in_realm: bool)
+
+var in_realm := false
+var _base_env: Environment
 
 # _ready
 func _ready() -> void:
+	var ys := []
+	for c in realm_map.get_used_cells():
+		if c.y not in ys: ys.append(c.y)
+	print("realm y rows: ", ys)
+
+	_base_env = world_env.environment.duplicate()
+	world_env.environment = _base_env.duplicate()    # never mutate the shared .tres
+	
+	SettingsManager.apply_to_env(world_env.environment)
+	if realm_env == null:
+		realm_env = EnvBuilder.make(Color("#15171c"), 0.35, 0.02)
+	
+	if realm_map:
+		realm_map.visible = false
 	_spawn_lasers() 
 	if not spawn_player:
 		return
 	var player = player_scene.instantiate()
-	add_child(player)
-	player.global_position = spawn.global_position  # place the marker at (x+0.5, 0.5, z+0.5)
 	player.level = self
+	add_child(player)
+	player.global_position = spawn.global_position
+	
+	var s := LevelManager.pending_state
+	if not s.is_empty():
+		LevelManager.pending_state = {}
+		if s.get("in_realm", false) and realm_map:
+			await toggle_realm()
+		var cell: Vector3i = str_to_var(s.cell)
+		player.global_position = floor_map.to_global(floor_map.map_to_local(cell))
+		player.global_basis = str_to_var(s.basis)
+		player.grav = str_to_var(s.grav)
+
 	
 # _enter_tree
 func _enter_tree() -> void:
 	add_to_group("Level")
 
+func _cell_shift() -> Vector3i:
+	return realm_cell_offset if not in_realm else -realm_cell_offset
+
+# can_toggle_realm
+# can the player enter the other realm?
+func can_toggle_realm(cell: Vector3i, grav: Vector3i) -> bool:
+	if realm_map == null:
+		return false
+	var t := main_map if in_realm else realm_map
+	var dest := cell + _cell_shift()
+	var here := _item_name(t.get_cell_item(dest), t)
+	var under := _item_name(t.get_cell_item(dest + grav), t)
+	print("portal: dest=", dest, " here='", here, "' under='", under, "'")
+	if here != &"" and not TileRules.get_rule(here).get("passable", false):
+		return false
+	return under != &""
+
+# toggle_realm
+# toggle the current realm
+func toggle_realm(player: Node3D = null) -> void:
+	if realm_map == null:
+		return
+	var world_shift := Vector3(_cell_shift()) * main_map.cell_size   # compute before flipping in_realm
+	in_realm = not in_realm
+	if player:
+		player.global_position += world_shift
+
+	floor_map = realm_map if in_realm else main_map
+	main_map.visible = not in_realm
+	realm_map.visible = in_realm
+
+	for b in get_tree().get_nodes_in_group("bubbles"):
+		b.visible = not in_realm
+		b.set_deferred("monitoring", not in_realm)
+	realm_changed.emit(in_realm)
+
+	var tw := create_tween()
+	var from := 0.0 if in_realm else 1.0
+	tw.tween_method(_blend_env, from, 1.0 - from, 0.4)
+	await tw.finished
+
+func _blend_env(t: float) -> void:
+	var e := world_env.environment
+	if e == null or _base_env == null or realm_env == null:
+		return
+	e.background_color = _base_env.background_color.lerp(realm_env.background_color, t)
+	e.ambient_light_color = _base_env.ambient_light_color.lerp(realm_env.ambient_light_color, t)
+	e.ambient_light_energy = lerpf(_base_env.ambient_light_energy, realm_env.ambient_light_energy, t)
+	e.fog_light_color = _base_env.fog_light_color.lerp(realm_env.fog_light_color, t)
+
 # floor_cell_at
 # floor cell under a given cube-center position
-func floor_cell_at(world_pos: Vector3) -> Vector3i:
-	var c := floor_map.local_to_map(floor_map.to_local(world_pos))
-	return Vector3i(c.x, FLOOR_Y, c.z)
+#func floor_cell_at(world_pos: Vector3) -> Vector3i:
+#	var c := floor_map.local_to_map(floor_map.to_local(world_pos))
+#	return Vector3i(c.x, FLOOR_Y, c.z)
 
 # _item_name
-func _item_name(id: int) -> StringName:
-	if id == GridMap.INVALID_CELL_ITEM:
+func _item_name(id: int, map: GridMap = null) -> StringName:
+	var m := map if map else floor_map
+	if id == GridMap.INVALID_CELL_ITEM or m.mesh_library.get_item_list().find(id) == -1:
 		return &""
-	if floor_map.mesh_library.get_item_list().find(id) == -1:
-		return &""   # stale ID from an old MeshLibrary export
-	return StringName(floor_map.mesh_library.get_item_name(id))
+	return StringName(m.mesh_library.get_item_name(id))
 
 # tile_name
 func tile_name(cell: Vector3i) -> StringName:
 	return _item_name(floor_map.get_cell_item(cell))
 
+func cube_cell(world_pos: Vector3) -> Vector3i:
+	return floor_map.local_to_map(floor_map.to_local(world_pos))
+
 # is_void
 func is_void(cell: Vector3i) -> bool:
-	return floor_map.get_cell_item(cell) == GridMap.INVALID_CELL_ITEM
+	return tile_name(cell) == &""   
+
+func has_support(cell: Vector3i, grav: Vector3i) -> bool:
+	return not is_void(cell + grav)
+	
+func blocks(cell: Vector3i) -> bool:
+	if is_void(cell):
+		return false
+	return not get_rule(cell).get("passable", false)
+
+func in_bounds(cell: Vector3i) -> bool:
+	return cell.y >= min_y and cell.y <= max_y
 
 # _spawn_lasers
 func _spawn_lasers() -> void:
@@ -56,19 +158,27 @@ func _spawn_lasers() -> void:
 	var holder := Node3D.new()
 	holder.name = "Lasers"
 	add_child(holder)
-	for cell in floor_map.get_used_cells():
-		if _item_name(floor_map.get_cell_item(cell)) != &"LazerBlock":
+	for m: GridMap in [main_map, realm_map]:
+		if m == null:
 			continue
-		var emitter := laser_emitter_scene.instantiate() as LaserEmitter
-		emitter.transform = Transform3D(
-			floor_map.get_cell_item_basis(cell),
-			floor_map.to_global(floor_map.map_to_local(cell)))
-		holder.add_child(emitter)
+		var is_realm := (m == realm_map)
+		var floor_row := -1 + (realm_cell_offset.y if is_realm else 0)
+		for cell in m.get_used_cells():
+			var n := _item_name(m.get_cell_item(cell), m)
+			if n != &"LazerBlock" and n != &"LazerBlock":
+				continue
+			var pos := m.to_global(m.map_to_local(cell))
+			if cell.y == floor_row:
+				pos += Vector3.UP * m.cell_size.y   # fire along the cube row
+			var e := laser_emitter_scene.instantiate() as LaserEmitter
+			e.realm = is_realm
+			e.transform = Transform3D(m.get_cell_item_basis(cell), pos)
+			holder.add_child(e)
 
 # is_blocked
-func is_blocked(cell: Vector3i) -> bool:
-	var id := floor_map.get_cell_item(cell + Vector3i.UP)
-	return TileRules.get_rule(_item_name(id)).get("solid", false)
+#func is_blocked(cell: Vector3i) -> bool:
+#	var id := floor_map.get_cell_item(cell + Vector3i.UP)
+#	return TileRules.get_rule(_item_name(id)).get("solid", false)
 
 # get_rule
 func get_rule(cell: Vector3i) -> Dictionary:

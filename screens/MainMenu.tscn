@@ -1,16 +1,39 @@
 [gd_scene format=3 uid="uid://b6dywpjmqiijx"]
 
-[ext_resource type="Script" uid="uid://qarylxo7pxup" path="res://screens/MainMenu.gd" id="1_obox7"]
+[ext_resource type="Script" uid="uid://qarylxo7pxup" path="res://screens/code/MainMenu.gd" id="1_obox7"]
+[ext_resource type="PackedScene" uid="uid://cmql1k0itbmwh" path="res://screens/Credits.tscn" id="2_iepgy"]
 [ext_resource type="Theme" uid="uid://csqs6yauugajs" path="res://UI/themes/UI_buttons_theme.tres" id="2_r2nfi"]
+[ext_resource type="Shader" uid="uid://xmqsnp11qig8" path="res://screens/shaders/MainMenuBackShader.gdshader" id="2_tder3"]
+[ext_resource type="PackedScene" uid="uid://bg57vpx4d1ikw" path="res://screens/SavesScreen.tscn" id="3_geirg"]
+[ext_resource type="PackedScene" uid="uid://b1gj76nxmp4me" path="res://screens/OptionsScreen.tscn" id="4_uwhve"]
+[ext_resource type="Script" uid="uid://bsnmxjw4kj4fr" path="res://screens/code/ButtonLogic.gd" id="7_geirg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r2nfi"]
+shader = ExtResource("2_tder3")
+shader_parameter/blur = 2.5
+shader_parameter/tint = Color(0.62, 0.65, 0.7, 1)
+shader_parameter/tint_amount = 0.35
 
 [node name="Node" type="Node" unique_id=889946544]
 script = ExtResource("1_obox7")
+showcase_path = "uid://bhf6sghvqwpy1"
+credits_scene = ExtResource("2_iepgy")
+saves_scene = ExtResource("3_geirg")
+settings_scene = ExtResource("4_uwhve")
 
 [node name="Showcase" type="Node3D" parent="." unique_id=23893677]
 
 [node name="Camera3D" type="Camera3D" parent="Showcase" unique_id=387638417]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=20510021]
+
+[node name="ColorVin" type="ColorRect" parent="UI" unique_id=1573813425]
+material = SubResource("ShaderMaterial_r2nfi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Fade" type="ColorRect" parent="UI" unique_id=1908914820]
 visible = false
@@ -50,33 +73,46 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme = ExtResource("2_r2nfi")
 text = "NEW GAME"
+script = ExtResource("7_geirg")
 
-[node name="Level Select" type="Button" parent="UI/Buttons" unique_id=1316946197]
+[node name="LevelSelect" type="Button" parent="UI/Buttons" unique_id=1316946197]
 visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "LEVEL SELECT"
+script = ExtResource("7_geirg")
+
+[node name="Saves" type="Button" parent="UI/Buttons" unique_id=784186790]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme = ExtResource("2_r2nfi")
+text = "SAVES"
+script = ExtResource("7_geirg")
 
 [node name="Continue" type="Button" parent="UI/Buttons" unique_id=1166185202]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme = ExtResource("2_r2nfi")
 text = "CONTINUE"
+script = ExtResource("7_geirg")
 
 [node name="Credits" type="Button" parent="UI/Buttons" unique_id=1259229047]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme = ExtResource("2_r2nfi")
 text = "CREDITS"
+script = ExtResource("7_geirg")
 
 [node name="Options" type="Button" parent="UI/Buttons" unique_id=1088092434]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme = ExtResource("2_r2nfi")
 text = "OPTIONS"
+script = ExtResource("7_geirg")
 
 [node name="Quit" type="Button" parent="UI/Buttons" unique_id=195938646]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme = ExtResource("2_r2nfi")
 text = "QUIT"
+script = ExtResource("7_geirg")

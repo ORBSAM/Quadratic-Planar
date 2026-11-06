@@ -22,7 +22,7 @@ render_priority = 0
 shader = ExtResource("2_2qj86")
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
-shader_parameter/tint = Color(0.51403016, 0.64055604, 1, 1)
+shader_parameter/tint = Color(0.676381, 0.76544863, 1, 1)
 shader_parameter/line_width = 0.03
 
 [sub_resource type="BoxMesh" id="BoxMesh_e270b"]
@@ -44,10 +44,26 @@ render_priority = 0
 shader = ExtResource("2_2qj86")
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
-shader_parameter/tint = Color(0, 0.62003535, 0, 1)
-shader_parameter/line_width = 0.0
+shader_parameter/tint = Color(0.17124927, 0.61005294, 0, 1)
+shader_parameter/line_width = 0.05
 
 [sub_resource type="PrismMesh" id="PrismMesh_aqe1g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ma7x0"]
+render_priority = 0
+shader = ExtResource("2_2qj86")
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.809656, 0.35352793, 0, 1)
+shader_parameter/line_width = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rw54w"]
+render_priority = 0
+shader = ExtResource("2_2qj86")
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.027190307, 0.08245329, 0.15221432, 1)
+shader_parameter/tint = Color(0.02156358, 0.06112361, 0.12090429, 1)
+shader_parameter/line_width = 0.05
 
 [node name="Node3D" type="Node3D" unique_id=2045313124]
 script = ExtResource("1_ma7x0")
@@ -77,4 +93,16 @@ surface_material_override/0 = SubResource("ShaderMaterial_2qj86")
 
 [node name="Spike" type="MeshInstance3D" parent="." unique_id=280662706]
 mesh = SubResource("PrismMesh_aqe1g")
+surface_material_override/0 = SubResource("ShaderMaterial_bet16")
+
+[node name="Gravity" type="MeshInstance3D" parent="." unique_id=415616556]
+mesh = SubResource("BoxMesh_bytyy")
+surface_material_override/0 = SubResource("ShaderMaterial_ma7x0")
+
+[node name="Gate" type="MeshInstance3D" parent="." unique_id=666621718]
+mesh = SubResource("BoxMesh_bytyy")
+surface_material_override/0 = SubResource("ShaderMaterial_rw54w")
+
+[node name="LazerFloor" type="MeshInstance3D" parent="." unique_id=940200072]
+mesh = SubResource("BoxMesh_ma7x0")
 surface_material_override/0 = SubResource("ShaderMaterial_bet16")

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://sn7i6y7hd1lf"]
 
+[ext_resource type="Script" uid="uid://sw53o7w1vlwr" path="res://UI/PlayerUILogic.gd" id="1_ibxxy"]
+
 [node name="PlayerGUI" type="Control" unique_id=1221063855]
 layout_mode = 3
 anchors_preset = 15
@@ -7,17 +9,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ibxxy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1911298456]
 
 [node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=633281936]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=680128582]
+[node name="Counter" type="Label" parent="CanvasLayer" unique_id=680128582]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -44,14 +48,14 @@ grow_vertical = 0
 theme_override_constants/separation = 30
 alignment = 2
 
-[node name="SAVE" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=399306945]
+[node name="Save" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=399306945]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 
-[node name="PAUSE" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1263591883]
+[node name="Pause" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1263591883]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 
-[node name="RELOAD" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1692873730]
+[node name="Reload" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1692873730]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2

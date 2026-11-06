@@ -1,0 +1,15 @@
+extends Control
+
+func _ready() -> void:
+	for b: Button in [$CanvasLayer/HBoxContainer/Pause, $CanvasLayer/HBoxContainer/Save, $CanvasLayer/HBoxContainer/Reload]:
+		b.focus_mode = Control.FOCUS_NONE   # see note below
+	$CanvasLayer/HBoxContainer/Pause.pressed.connect(GameManager.pause)
+	$CanvasLayer/HBoxContainer/Save.pressed.connect(GameManager.save_current)
+	$CanvasLayer/HBoxContainer/Reload.pressed.connect(GameManager.request_reload)
+	LevelManager.level_changed.connect(_on_level_changed)
+
+func _on_level_changed(_n: int, _t: int) -> void:
+	var lvl := LevelManager.current as Level
+	var tutorial := lvl != null and lvl.is_tutorial
+	$CanvasLayer/Counter.text = "TUTORIAL" if tutorial else "%02d / %02d" % [LevelManager.index, LevelManager.LEVELS.size() - 1]
+	$CanvasLayer/HBoxContainer/Reload.disabled = lvl != null and not lvl.allow_reload

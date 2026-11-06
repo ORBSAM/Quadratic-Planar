@@ -5,9 +5,12 @@ const RULES := {
 	&"Ice":    {"slide": true},
 	&"Hazard": {"deadly": true},
 	&"Exit":   {"exit": true},
-	&"Wall":   {"solid": true},
-	&"LazerBlock": {"solid": true},
-	&"Spike": {"deadly": true}
+	&"Wall":   {},
+	&"LazerBlock": {},
+	&"LazerFloor": {},
+	&"Spike": {"deadly": true},
+	&"Gravity":  {"flip_gravity": true},
+	&"Gate":     {"portal": true, "passable": true}
 }
 
 static func get_rule(tile_name: StringName) -> Dictionary:

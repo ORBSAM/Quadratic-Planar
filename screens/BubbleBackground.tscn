@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dx40tpw5ybwhd"]
 
-[ext_resource type="Script" uid="uid://cb4glpmby0gn0" path="res://screens/BubbleBackdropLogic.gd" id="1_8v6s4"]
-[ext_resource type="Script" uid="uid://bxr5m64fksh6j" path="res://screens/MenuBubble.gd" id="2_3vncr"]
+[ext_resource type="Script" uid="uid://cb4glpmby0gn0" path="res://screens/code/BubbleBackdropLogic.gd" id="1_8v6s4"]
+[ext_resource type="Script" uid="uid://bxr5m64fksh6j" path="res://screens/code/MenuBubble.gd" id="2_3vncr"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=2158911]
+[node name="Control" type="Node" unique_id=1829701674]
 script = ExtResource("1_8v6s4")
 
 [node name="Wash" type="ColorRect" parent="." unique_id=1076071220]

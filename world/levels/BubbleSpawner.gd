@@ -10,7 +10,16 @@ extends Node3D
 @export var keep_clear_of: NodePath = ^"../PlayerSpawn"
 
 func _ready() -> void:
-	var gm := get_node(floor_map_path) as GridMap
+	var gm := get_node_or_null(floor_map_path) as GridMap
+	if gm == null:
+		gm = get_parent().get_node_or_null("Floor") as GridMap   # fallback by name
+	if gm == null:
+		push_error("BubbleField: no GridMap found. Set floor_map_path in the inspector.")
+		return
+	if bubble_scene == null:
+		push_error("BubbleField: bubble_scene is not assigned.")
+		return
+	
 	var cells := gm.get_used_cells()
 	cells.shuffle()
 

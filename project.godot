@@ -20,6 +20,9 @@ config/icon="res://icon.svg"
 AudioManager="*uid://4qs32lad73jn"
 GameManager="*uid://dlqhg4vef56hw"
 LevelManager="*uid://dxe4536qjelba"
+SaveManager="*uid://bb50c552iundf"
+SettingsManager="*uid://cdrtltl8l3cci"
+ScreenManager="*uid://bsn10maekx6l7"
 
 [display]
 

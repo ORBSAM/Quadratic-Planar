@@ -6,11 +6,17 @@ const TILE_SIZE := 1.0
 const ROLL_TIME := 0.22
 const SLIDE_ROLL_TIME := 0.12
 const SLIDE_UNTIL_WALL := true   # false = stop when you leave the ice
-const MAX_STEPS := 64    
+const MAX_STEPS := 64
+	
+var grav := Vector3i.DOWN
+var _portal_lock := Vector3i(-9999, 0, 0)
+var _portal_used := false
 
 var level: Level
 var is_busy := false
 var dying := false
+
+signal grav_changed(g: Vector3i)
 
 
 func _physics_process(_delta: float) -> void:
@@ -29,42 +35,26 @@ func _physics_process(_delta: float) -> void:
 func _move(dir: Vector3) -> void:
 	is_busy = true
 	var sliding := false
-
 	for step in MAX_STEPS:
-		var cell := level.floor_cell_at(global_position + dir * TILE_SIZE)
-
-		if level.is_blocked(cell):
+		var next := level.cube_cell(global_position) + Vector3i(dir)
+		if level.blocks(next):
 			break
-
+		_portal_used = false
 		await _roll(dir, SLIDE_ROLL_TIME if sliding else ROLL_TIME)
-
-		if level.is_void(cell):
-			await _fall()
+		var result := await _settle()
+		if result == &"dead" or result == &"won":
 			return
-
-		var rule := level.get_rule(cell)
-		if rule.get("deadly", false):
-			await _die()
-			return
-		if rule.get("exit", false):
-			GameManager.complete_level()
-			return
-
-		# Landing on ice starts a slide; after that it only ends at a wall
-		sliding = rule.get("slide", false) or (sliding and SLIDE_UNTIL_WALL)
+		sliding = result == &"slide" or (sliding and SLIDE_UNTIL_WALL)
 		if not sliding:
 			break
-
-	# temporary, in player _move()
-	print(level.floor_cell_at(global_position), " item=", 
-	level.floor_map.get_cell_item(level.floor_cell_at(global_position)))
-	
 	is_busy = false
 
 func _roll(dir: Vector3, time: float) -> void:
 	var half := TILE_SIZE * 0.5
-	var pivot := global_position + dir * half + Vector3.DOWN * half
-	var axis := Vector3.UP.cross(dir).normalized()
+	var g := Vector3(grav)
+	var pivot := global_position + dir * half + g * half
+	var axis := (-g).cross(dir).normalized()
+	
 	var start_origin := global_position
 	var start_basis := global_transform.basis
 
@@ -81,6 +71,54 @@ func _roll(dir: Vector3, time: float) -> void:
 	await tween.finished
 	_snap_to_grid()
 
+func _settle() -> StringName:
+	for i in 12:   # bounded: falls and flips can chain
+		var cell := level.cube_cell(global_position)
+		var inside := level.get_rule(cell)          # tile the cube is in (side entry)
+		var below := level.get_rule(cell + grav)    # tile it's standing on
+
+		if (inside.get("portal", false) or below.get("portal", false)) and not _portal_used:
+			if level.can_toggle_realm(cell, grav):
+				_portal_used = true
+				await level.toggle_realm(self)
+				continue
+		
+		if below.get("flip_gravity", false):
+			grav = -grav
+			grav_changed.emit(grav)
+			continue
+		
+		if not level.has_support(cell, grav):
+			await _step(grav)
+			if not level.in_bounds(level.cube_cell(global_position)):
+				await _fall_out()
+				return &"dead"
+			continue
+
+		if below.get("deadly", false) or (below.get("deadly_top", false) and grav == Vector3i.DOWN):
+			await _die()
+			return &"dead"
+		if below.get("exit", false):
+			GameManager.complete_level()
+			return &"won"
+		if below.get("flip_gravity", false):
+			grav = -grav
+			continue              # next pass: no support on the new side, so it falls that way
+		return &"slide" if below.get("slide", false) else &"ok"
+	return &"ok"
+
+func _step(v: Vector3i, time := 0.09) -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", global_position + Vector3(v) * TILE_SIZE, time)
+	await tw.finished
+
+func _fall_out() -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "global_position:y", global_position.y + grav.y * 10.0, 0.6)\
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	GameManager.restart()
+
 func _snap_to_grid() -> void:
 	var t := global_transform
 	# cell centers sit at half-integers
@@ -89,13 +127,6 @@ func _snap_to_grid() -> void:
 	t.origin.y = round(t.origin.y / TILE_SIZE - 0.5) * TILE_SIZE + TILE_SIZE * 0.5
 	t.basis = Basis(t.basis.x.round(), t.basis.y.round(), t.basis.z.round())
 	global_transform = t
-
-func _fall() -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "global_position:y", global_position.y - 12.0, 0.7)\
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await tween.finished
-	GameManager.restart()
 
 func kill() -> void:
 	if dying:

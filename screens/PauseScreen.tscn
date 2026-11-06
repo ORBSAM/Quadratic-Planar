@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cre07dvvw6cp6"]
+
+[ext_resource type="Script" uid="uid://depbnb5vcn3iq" path="res://screens/code/PauseScreen.gd" id="1_g2lgt"]
+[ext_resource type="Script" uid="uid://bsnmxjw4kj4fr" path="res://screens/code/ButtonLogic.gd" id="2_dnfji"]
+[ext_resource type="PackedScene" uid="uid://b1gj76nxmp4me" path="res://screens/OptionsScreen.tscn" id="2_qdir2"]
+[ext_resource type="PackedScene" uid="uid://bg57vpx4d1ikw" path="res://screens/SavesScreen.tscn" id="3_bgow3"]
+
+[node name="PauseScreen" type="Control" unique_id=1087278192]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_g2lgt")
+settings_scene = ExtResource("2_qdir2")
+saves_scene = ExtResource("3_bgow3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1552602438]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -130.0
+offset_right = 52.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1449996440]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "RESUME"
+script = ExtResource("2_dnfji")
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=356100610]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "SETTINGS"
+script = ExtResource("2_dnfji")
+
+[node name="Saves" type="Button" parent="VBoxContainer" unique_id=732516777]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "SAVES"
+script = ExtResource("2_dnfji")
+
+[node name="MainMenu" type="Button" parent="VBoxContainer" unique_id=81274039]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "MAIN MENU"
+script = ExtResource("2_dnfji")
+
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Saves" to="." method="_on_saves_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

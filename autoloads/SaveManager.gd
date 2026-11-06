@@ -12,7 +12,8 @@ func _icon(i: int) -> String: return DIR + "slot_%d.png" % i
 func read_slot(i: int) -> Dictionary:
 	if not FileAccess.file_exists(_path(i)):
 		return {}
-	return JSON.parse_string(FileAccess.get_file_as_string(_path(i))) as Dictionary
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(_path(i)))
+	return parsed if parsed is Dictionary else {}
 
 func pick_slot() -> int:
 	# Empty slot first, otherwise the oldest timestamp
@@ -32,13 +33,20 @@ func save_game(player: Node3D, level: Level) -> void:
 	var data := {
 		"timestamp": Time.get_unix_time_from_system(),
 		"level_index": LevelManager.index,
-		"cell": var_to_str(level.floor_cell_at(player.global_position)),
+		"cell": var_to_str(level.cube_cell(player.global_position)),
 		"basis": var_to_str(player.global_basis.orthonormalized()),
+		"grav": var_to_str(player.grav),
+		"in_realm": level.in_realm,
 		"popped_bubbles": [],   # fill in later
 	}
-	FileAccess.open(_path(i), FileAccess.WRITE).store_string(JSON.stringify(data))
+	var f := FileAccess.open(_path(i), FileAccess.WRITE)
+	if f == null:
+		push_error("Save failed: %s" % error_string(FileAccess.get_open_error()))
+		return
+	f.store_string(JSON.stringify(data))
+	f.close()
 
-	# Icon: grab the frame *after* it's drawn
+	# Icon: grab the frame after it's drawn
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	img.resize(192, 108, Image.INTERPOLATE_BILINEAR)

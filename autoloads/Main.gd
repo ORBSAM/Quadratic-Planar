@@ -1,18 +1,25 @@
 extends Node
 
 @export var menu_scene: PackedScene
+var menu: Node
+
 
 func _ready() -> void:
 	LevelManager.register_holder($LevelHolder)
-	_show_menu()
+	show_menu()
 
-func _show_menu() -> void:
+func show_menu() -> void:
 	GameManager.enter_menu()
-	$UI.visible = false                      # hide HUD while in the menu
-	var menu := menu_scene.instantiate()
+	$PlayerGUI/CanvasLayer.visible = false
+	menu = menu_scene.instantiate()
 	add_child(menu)
 	menu.start_requested.connect(func() -> void:
-		menu.queue_free()
-		$UI.visible = true
+		leave_menu()
 		GameManager.start_game()
 		LevelManager.load_level(0))
+
+func leave_menu() -> void:
+	if menu:
+		menu.queue_free()
+		menu = null
+	$PlayerGUI/CanvasLayer.visible = true

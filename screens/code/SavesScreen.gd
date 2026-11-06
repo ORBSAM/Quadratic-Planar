@@ -1,0 +1,41 @@
+extends Control
+
+@onready var back: Button = $CanvasLayer/Back
+@onready var gridSaves: GridContainer = $CanvasLayer/Grid
+
+func _ready() -> void:
+	back.pressed.connect(ScreenManager.close)
+	for c in gridSaves.get_children():
+		c.queue_free()
+	for i in SaveManager.SLOTS:
+		gridSaves.add_child(_make_slot(i))
+
+func _make_slot(i: int) -> Control:
+	var d := SaveManager.read_slot(i)
+	var box := VBoxContainer.new()
+
+	var btn := Button.new()
+	btn.custom_minimum_size = Vector2(192, 108)
+	btn.expand_icon = true
+	var png := SaveManager._icon(i)
+	if not d.is_empty() and FileAccess.file_exists(png):
+		var img := Image.load_from_file(png)
+		if img:
+			btn.icon = ImageTexture.create_from_image(img)
+	if d.is_empty():
+		btn.text = "Empty"
+		btn.disabled = true
+	else:
+		btn.pressed.connect(GameManager.load_slot.bind(i))
+	box.add_child(btn)
+
+	var title := Label.new()
+	title.text = "Save %02d" % (i + 1)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+
+	var stamp := Label.new()
+	stamp.text = "—" if d.is_empty() else Time.get_datetime_string_from_unix_time(int(d.timestamp), true)
+	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(stamp)
+	return box

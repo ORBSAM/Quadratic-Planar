@@ -9,6 +9,8 @@ const LEVELS: Array[String] = [
 	# "res://levels/floor_02.tscn", ...
 ]
 
+var pending_state := {}
+
 var index := 0
 var current: Node
 var holder: Node
@@ -32,6 +34,11 @@ func load_level(i: int) -> void:
 
 func reload_level() -> void:
 	load_level(index)
+
+func unload_level() -> void:
+	if current:
+		current.queue_free()
+		current = null
 
 func real_level_number() -> int:
 	# tutorial doesn't count toward "03 / 09"
