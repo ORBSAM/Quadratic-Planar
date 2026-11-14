@@ -55,6 +55,8 @@ func open(scene: PackedScene, ctx: StringName = &"menu") -> void:
 	await tw.finished
 	if below and is_instance_valid(below.shell):
 		below.shell.visible = false
+	
+	_hunt_overlays(shell)
 
 func close() -> void:
 	if _stack.is_empty():
@@ -95,3 +97,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open() and event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
+
+func _hunt_overlays(shell: Control) -> void:
+	await get_tree().process_frame
+	var vp := get_viewport().get_visible_rect().size
+	for c: Control in shell.find_children("*", "Control", true, false):
+		var r := c.get_global_rect()
+		if r.size.x < vp.x * 0.9 or r.size.y < vp.y * 0.9:
+			continue
+		var info := ""
+		if c is ColorRect:
+			info = " color=" + str(c.color)
+		elif c is Panel or c is PanelContainer:
+			info = " (draws a stylebox)"
+		print("FULLSCREEN: ", shell.get_path_to(c), " ", c.get_class(), info, " modulate.a=", c.modulate.a)

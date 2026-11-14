@@ -28,6 +28,8 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_pressed("ui_left"): dir = Vector3.LEFT
 	elif Input.is_action_pressed("ui_up"):   dir = Vector3.FORWARD
 	elif Input.is_action_pressed("ui_down"): dir = Vector3.BACK
+	
+	RenderingServer.global_shader_parameter_set("player_pos", global_position)
 
 	if dir != Vector3.ZERO:
 		_move(dir)
@@ -72,7 +74,7 @@ func _roll(dir: Vector3, time: float) -> void:
 	_snap_to_grid()
 
 func _settle() -> StringName:
-	for i in 12:   # bounded: falls and flips can chain
+	for i in 64:   # bounded: falls and flips can chain
 		var cell := level.cube_cell(global_position)
 		var inside := level.get_rule(cell)          # tile the cube is in (side entry)
 		var below := level.get_rule(cell + grav)    # tile it's standing on
@@ -94,8 +96,10 @@ func _settle() -> StringName:
 				await _fall_out()
 				return &"dead"
 			continue
+			
+		var spike_hit := level.is_deadly_top(cell + grav, grav) or level.spike_kills(cell + grav, grav)
 
-		if below.get("deadly", false) or (below.get("deadly_top", false) and grav == Vector3i.DOWN):
+		if below.get("deadly", false) or spike_hit:
 			await _die()
 			return &"dead"
 		if below.get("exit", false):

@@ -1,7 +1,7 @@
 extends Control
 
-@onready var back: Button = $CanvasLayer/Back
-@onready var gridSaves: GridContainer = $CanvasLayer/Grid
+@onready var back: Button = $Back
+@onready var gridSaves: GridContainer = $Grid
 
 func _ready() -> void:
 	back.pressed.connect(ScreenManager.close)
@@ -13,10 +13,17 @@ func _ready() -> void:
 func _make_slot(i: int) -> Control:
 	var d := SaveManager.read_slot(i)
 	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(192, 108)
+	btn.custom_minimum_size = Vector2(240, 135)
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	btn.expand_icon = true
+	btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	
 	var png := SaveManager._icon(i)
 	if not d.is_empty() and FileAccess.file_exists(png):
 		var img := Image.load_from_file(png)

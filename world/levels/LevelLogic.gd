@@ -3,13 +3,33 @@ extends Node3D
 
 @export var player_scene: PackedScene
 @export var laser_emitter_scene: PackedScene
+@export var timed_spike_scene: PackedScene
+
+const LASER_PRESETS := {
+	&"LazerBlock":       {"off_time": 0.0},
+	&"LazerBlockTimed":  {"on_time": 2.0, "off_time": 1.0},
+	&"LazerBlockTimedB": {"on_time": 2.0, "off_time": 1.0, "start_offset": 1.5},
+}
+const SPIKE_PRESETS := {
+	&"SpikeTimed":  {"up_time": 1.5, "down_time": 1.5},
+	&"SpikeTimedB": {"up_time": 1.5, "down_time": 1.5, "start_offset": 1.5},
+}
 
 # idk why we have both but here we are
 @onready var floor_map: GridMap = $Floor
 @onready var main_map: GridMap = $Floor
 @onready var realm_map: GridMap = get_node_or_null("RealmFloor")
+@onready var ceiling_map: GridMap = get_node_or_null("Ceiling")
+
 @onready var world_env: WorldEnvironment = $WorldEnvironment
 @export var realm_env: Environment
+# are we in the regular realm or the shadow realm?
+signal realm_changed(in_realm: bool)
+var in_realm := false
+var _base_env: Environment
+
+var _ceiling_a := 0.0
+
 
 @onready var spawn: Marker3D = $PlayerSpawn
 @export var spawn_player := true
@@ -20,12 +40,6 @@ extends Node3D
 
 @export var is_tutorial := false
 @export var allow_reload := true   # the HUD reads this
-
-# are we in the regular realm or the shadow realm?
-signal realm_changed(in_realm: bool)
-
-var in_realm := false
-var _base_env: Environment
 
 # _ready
 func _ready() -> void:
@@ -43,7 +57,7 @@ func _ready() -> void:
 	
 	if realm_map:
 		realm_map.visible = false
-	_spawn_lasers() 
+	_spawn_props() 
 	if not spawn_player:
 		return
 	var player = player_scene.instantiate()
@@ -68,6 +82,14 @@ func _enter_tree() -> void:
 
 func _cell_shift() -> Vector3i:
 	return realm_cell_offset if not in_realm else -realm_cell_offset
+
+func set_flipped(f: bool) -> void:
+	var tw := create_tween()
+	tw.tween_method(_set_ceiling_alpha, _ceiling_a, 1.0 if f else 0.0, 0.5)
+
+func _set_ceiling_alpha(v: float) -> void:
+	_ceiling_a = v
+	RenderingServer.global_shader_parameter_set("ceiling_alpha", v)
 
 # can_toggle_realm
 # can the player enter the other realm?
@@ -151,12 +173,10 @@ func blocks(cell: Vector3i) -> bool:
 func in_bounds(cell: Vector3i) -> bool:
 	return cell.y >= min_y and cell.y <= max_y
 
-# _spawn_lasers
-func _spawn_lasers() -> void:
-	if laser_emitter_scene == null:
-		return
+# _spawn_props
+func _spawn_props() -> void:
 	var holder := Node3D.new()
-	holder.name = "Lasers"
+	holder.name = "Props"
 	add_child(holder)
 	for m: GridMap in [main_map, realm_map]:
 		if m == null:
@@ -165,15 +185,35 @@ func _spawn_lasers() -> void:
 		var floor_row := -1 + (realm_cell_offset.y if is_realm else 0)
 		for cell in m.get_used_cells():
 			var n := _item_name(m.get_cell_item(cell), m)
-			if n != &"LazerBlock" and n != &"LazerBlock":
-				continue
 			var pos := m.to_global(m.map_to_local(cell))
-			if cell.y == floor_row:
-				pos += Vector3.UP * m.cell_size.y   # fire along the cube row
-			var e := laser_emitter_scene.instantiate() as LaserEmitter
-			e.realm = is_realm
-			e.transform = Transform3D(m.get_cell_item_basis(cell), pos)
-			holder.add_child(e)
+			var basis := m.get_cell_item_basis(cell)
+			if LASER_PRESETS.has(n) and laser_emitter_scene:
+				if cell.y == floor_row:
+					pos += Vector3.UP * m.cell_size.y
+				var e := laser_emitter_scene.instantiate() as LaserEmitter
+				e.realm = is_realm
+				e.configure(LASER_PRESETS[n])
+				e.transform = Transform3D(basis, pos)
+				holder.add_child(e)
+			elif SPIKE_PRESETS.has(n) and timed_spike_scene:
+				var s := timed_spike_scene.instantiate() as TimedSpike
+				s.realm = is_realm
+				s.cell = cell
+				s.configure(SPIKE_PRESETS[n])
+				s.transform = Transform3D(basis, pos)
+				holder.add_child(s)
+
+func spike_kills(cell_below: Vector3i, grav: Vector3i) -> bool:
+	for s: TimedSpike in get_tree().get_nodes_in_group("TimedSpikes"):
+		if s.visible and s.kills(cell_below, grav):
+			return true
+	return false
+
+func is_deadly_top(cell_below: Vector3i, grav: Vector3i) -> bool:
+	if not get_rule(cell_below).get("deadly_top", false):
+		return false
+	var up := Vector3i((floor_map.get_cell_item_basis(cell_below) * Vector3.UP).round())
+	return grav == -up    # the cube is resting on the spike's pointy face
 
 # is_blocked
 #func is_blocked(cell: Vector3i) -> bool:

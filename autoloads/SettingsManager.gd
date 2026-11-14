@@ -1,39 +1,42 @@
 extends Node
-# ===
-# SETTINGS AUTOLOAD
-# ==
+
 const PATH := "user://settings.cfg"
 var cfg := ConfigFile.new()
 
 var toon := true
-var sfx := true
-var music := true
+var music_volume := 0.8     # 0.0 to 1.0
+var sfx_volume := 0.8
 var brightness := 1.0
 var game_beaten := false
 
+# _ready
 func _ready() -> void:
 	cfg.load(PATH)
-	for key in ["toon", "sfx", "music", "brightness", "game_beaten"]:
+	for key in ["toon", "music_volume", "sfx_volume", "brightness", "game_beaten"]:
 		set(key, cfg.get_value("settings", key, get(key)))
 	apply()
 
-func set_flag(key: String, value: Variant) -> void:
+# set_value
+# save = false while a slider is being dragged, so the file isn't rewritten every tick
+func set_value(key: String, value: Variant, save := true) -> void:
 	set(key, value)
 	cfg.set_value("settings", key, value)
-	cfg.save(PATH)
+	if save:
+		cfg.save(PATH)
 	apply()
 
 func apply() -> void:
 	RenderingServer.global_shader_parameter_set("Toon", 1.0 if toon else 0.0)
-	_mute("SFX", not sfx)
-	_mute("Music", not music)
+	_set_bus("Music", music_volume)
+	_set_bus("SFX", sfx_volume)
 
-func _mute(bus: String, muted: bool) -> void:
+func _set_bus(bus: String, vol: float) -> void:
 	var i := AudioServer.get_bus_index(bus)
-	if i != -1:
-		AudioServer.set_bus_mute(i, muted)
+	if i == -1:
+		return
+	AudioServer.set_bus_mute(i, vol <= 0.001)
+	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(vol, 0.001)))
 
-# Call from Level._ready() after duplicating its environment
 func apply_to_env(e: Environment) -> void:
 	e.adjustment_enabled = true
 	e.adjustment_brightness = brightness

@@ -1,6 +1,6 @@
 extends Camera3D
 
-@export var dead_zone := Vector2(2.5, 1.5)
+@export var dead_zone := Vector2(0.5, 0.3)
 @export var smoothing := 5.0
 @export var flip_time := 0.6
 

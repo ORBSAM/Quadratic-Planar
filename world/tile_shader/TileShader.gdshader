@@ -1,6 +1,11 @@
 shader_type spatial;
 
+uniform float fade_radius = 2.2; 
 global uniform float Toon;
+
+#include "res://world/tile_shader/OccFade.gdshaderinc"
+global uniform float ceiling_alpha;
+uniform float is_ceiling = 0.0;   
 
 uniform vec4 paper_color : source_color = vec4(0.96, 0.95, 0.90, 1.0);
 uniform vec4 line_color  : source_color = vec4(0.35, 0.55, 0.80, 1.0);
@@ -26,6 +31,8 @@ void fragment() {
 	}
 	ALBEDO = base;
 	ROUGHNESS = 1.0;
+	ALPHA = occlusion_alpha(world_pos, INV_VIEW_MATRIX, fade_radius) * mix(1.0, ceiling_alpha, is_ceiling);
+	ALPHA_HASH_SCALE = 1.0;
 }
 
 void light() {

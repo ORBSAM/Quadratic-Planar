@@ -32,9 +32,10 @@ window/stretch/aspect="expand"
 [global_group]
 
 Player="player group; makes finding the player easier"
-Lazers=""
-Level=""
+Lazers="the lazers within a level."
+Level="the level itself."
 Bubbles="Global group for bubbles"
+TimedSpikes="timed spikes rather than regular spikes"
 
 [input]
 
@@ -82,5 +83,13 @@ renderer/rendering_method.mobile="gl_compatibility"
 
 Toon={
 "type": "float",
+"value": 1.0
+}
+ceiling_alpha={
+"type": "float",
 "value": 0.0
+}
+player_pos={
+"type": "vec3",
+"value": Vector3(999, 999, 999)
 }

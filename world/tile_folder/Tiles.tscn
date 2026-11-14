@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://diossm2sggvwu" path="res://world/tile_folder/TileRules.gd" id="1_ma7x0"]
 [ext_resource type="Shader" uid="uid://ca7e68w5d2px7" path="res://world/tile_shader/TileShader.gdshader" id="2_2qj86"]
+[ext_resource type="Shader" uid="uid://dmdj8mvuj6q6x" path="res://world/tile_shader/TileCeilingShader.gdshader" id="3_2qj86"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ma7x0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bet16"]
 render_priority = 0
 shader = ExtResource("2_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
 shader_parameter/tint = Color(0.646029, 0.646029, 0.646029, 1)
@@ -20,6 +23,8 @@ shader_parameter/line_width = 0.05
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3vkfr"]
 render_priority = 0
 shader = ExtResource("2_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
 shader_parameter/tint = Color(0.676381, 0.76544863, 1, 1)
@@ -32,6 +37,8 @@ shader_parameter/line_width = 0.03
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ld68q"]
 render_priority = 0
 shader = ExtResource("2_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
 shader_parameter/tint = Color(0.900279, 0.14276716, 0, 1)
@@ -42,6 +49,8 @@ shader_parameter/line_width = 0.03
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2qj86"]
 render_priority = 0
 shader = ExtResource("2_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
 shader_parameter/tint = Color(0.17124927, 0.61005294, 0, 1)
@@ -51,7 +60,9 @@ shader_parameter/line_width = 0.05
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ma7x0"]
 render_priority = 0
-shader = ExtResource("2_2qj86")
+shader = ExtResource("3_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
 shader_parameter/tint = Color(0.809656, 0.35352793, 0, 1)
@@ -60,49 +71,100 @@ shader_parameter/line_width = 0.05
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rw54w"]
 render_priority = 0
 shader = ExtResource("2_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
 shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
 shader_parameter/line_color = Color(0.027190307, 0.08245329, 0.15221432, 1)
 shader_parameter/tint = Color(0.02156358, 0.06112361, 0.12090429, 1)
+shader_parameter/line_width = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ja1f6"]
+render_priority = 0
+shader = ExtResource("3_2qj86")
+shader_parameter/fade_radius = 2.2
+shader_parameter/is_ceiling = 0.0
+shader_parameter/paper_color = Color(0.96, 0.95, 0.9, 1)
+shader_parameter/line_color = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/tint = Color(0.646029, 0.646029, 0.646029, 1)
 shader_parameter/line_width = 0.05
 
 [node name="Node3D" type="Node3D" unique_id=2045313124]
 script = ExtResource("1_ma7x0")
 
 [node name="LazerBlock" type="MeshInstance3D" parent="." unique_id=1456902652]
+visible = false
 mesh = SubResource("BoxMesh_ma7x0")
 surface_material_override/0 = SubResource("ShaderMaterial_bet16")
 
 [node name="Normal" type="MeshInstance3D" parent="." unique_id=580696236]
+visible = false
 mesh = SubResource("BoxMesh_aqe1g")
 surface_material_override/0 = SubResource("ShaderMaterial_bet16")
 
 [node name="Ice" type="MeshInstance3D" parent="." unique_id=1784364045]
+visible = false
 mesh = SubResource("BoxMesh_yg5ta")
 surface_material_override/0 = SubResource("ShaderMaterial_3vkfr")
 
 [node name="Wall" type="MeshInstance3D" parent="." unique_id=1886004031]
+visible = false
 mesh = SubResource("BoxMesh_e270b")
 
 [node name="Hazard" type="MeshInstance3D" parent="." unique_id=175234433]
+visible = false
 mesh = SubResource("BoxMesh_xfo6b")
 surface_material_override/0 = SubResource("ShaderMaterial_ld68q")
 
 [node name="Exit" type="MeshInstance3D" parent="." unique_id=766653183]
+visible = false
 mesh = SubResource("BoxMesh_bytyy")
 surface_material_override/0 = SubResource("ShaderMaterial_2qj86")
 
 [node name="Spike" type="MeshInstance3D" parent="." unique_id=280662706]
+visible = false
 mesh = SubResource("PrismMesh_aqe1g")
 surface_material_override/0 = SubResource("ShaderMaterial_bet16")
 
 [node name="Gravity" type="MeshInstance3D" parent="." unique_id=415616556]
+visible = false
 mesh = SubResource("BoxMesh_bytyy")
 surface_material_override/0 = SubResource("ShaderMaterial_ma7x0")
 
 [node name="Gate" type="MeshInstance3D" parent="." unique_id=666621718]
+visible = false
 mesh = SubResource("BoxMesh_bytyy")
 surface_material_override/0 = SubResource("ShaderMaterial_rw54w")
 
 [node name="LazerFloor" type="MeshInstance3D" parent="." unique_id=940200072]
+visible = false
+mesh = SubResource("BoxMesh_ma7x0")
+surface_material_override/0 = SubResource("ShaderMaterial_bet16")
+
+[node name="Ceiling" type="MeshInstance3D" parent="." unique_id=974697348]
+visible = false
+mesh = SubResource("BoxMesh_aqe1g")
+surface_material_override/0 = SubResource("ShaderMaterial_ja1f6")
+
+[node name="CeilingGravity" type="MeshInstance3D" parent="." unique_id=752763715]
+mesh = SubResource("BoxMesh_bytyy")
+surface_material_override/0 = SubResource("ShaderMaterial_ma7x0")
+
+[node name="SpikeTimed" type="MeshInstance3D" parent="." unique_id=2096690987]
+visible = false
+mesh = SubResource("BoxMesh_aqe1g")
+surface_material_override/0 = SubResource("ShaderMaterial_bet16")
+
+[node name="SpikeTimedB" type="MeshInstance3D" parent="." unique_id=888095541]
+visible = false
+mesh = SubResource("BoxMesh_aqe1g")
+surface_material_override/0 = SubResource("ShaderMaterial_bet16")
+
+[node name="LazerBlockTimed" type="MeshInstance3D" parent="." unique_id=2141676185]
+visible = false
+mesh = SubResource("BoxMesh_ma7x0")
+surface_material_override/0 = SubResource("ShaderMaterial_bet16")
+
+[node name="LazerBlockTimedB" type="MeshInstance3D" parent="." unique_id=952528755]
+visible = false
 mesh = SubResource("BoxMesh_ma7x0")
 surface_material_override/0 = SubResource("ShaderMaterial_bet16")
