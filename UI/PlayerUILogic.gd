@@ -1,5 +1,12 @@
 extends Control
 
+# =======
+# PLAYER UI
+# Handles the Player UI. Player can pause, save, or reload all from the current screen.
+# =========
+
+# _ready
+# set up the primary buttons
 func _ready() -> void:
 	for b: Button in [$CanvasLayer/HBoxContainer/Pause, $CanvasLayer/HBoxContainer/Save, $CanvasLayer/HBoxContainer/Reload]:
 		b.focus_mode = Control.FOCUS_NONE   # see note below
@@ -8,6 +15,9 @@ func _ready() -> void:
 	$CanvasLayer/HBoxContainer/Reload.pressed.connect(GameManager.request_reload)
 	LevelManager.level_changed.connect(_on_level_changed)
 
+# _on_level_changed
+# when the level changes, update the counter, and disable reload until the
+# next level is ready.
 func _on_level_changed(_n: int, _t: int) -> void:
 	var lvl := LevelManager.current as Level
 	var tutorial := lvl != null and lvl.is_tutorial

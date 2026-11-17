@@ -1,5 +1,11 @@
 class_name TileRules
 
+# =======
+# TILE RULES
+# The unique rules per each tile. Read by the player scripts and the level scripts
+# to be handled there.
+# =========
+
 const RULES := {
 	&"Normal": {},
 	&"Ice": {"slide": true},

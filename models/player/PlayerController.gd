@@ -1,5 +1,11 @@
 extends CharacterBody3D
 
+# =======
+# PLAYER CONTROLLLER
+# Handles all the logic for the player, especially the movement, gravity, dying, 
+# and anything else that isn't explicitly handled by the level manager.
+# =========
+
 signal level_completed
 
 const TILE_SIZE := 1.0
@@ -18,7 +24,8 @@ var dying := false
 
 signal grav_changed(g: Vector3i)
 
-
+# _physics_process
+# handles the movement based on the button pressed
 func _physics_process(_delta: float) -> void:
 	if is_busy or level == null:
 		return
@@ -29,11 +36,15 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_pressed("ui_up"):   dir = Vector3.FORWARD
 	elif Input.is_action_pressed("ui_down"): dir = Vector3.BACK
 	
+	# set the shader per the player's current position
 	RenderingServer.global_shader_parameter_set("player_pos", global_position)
 
 	if dir != Vector3.ZERO:
 		_move(dir)
 
+# _move
+# handle player movement. if player is dead or won, stop. if sliding
+# keep sliding until a block is hit.
 func _move(dir: Vector3) -> void:
 	is_busy = true
 	var sliding := false
@@ -55,7 +66,8 @@ func _move(dir: Vector3) -> void:
 	is_busy = false
 
 # _roll
-#
+# as the player moves around, play a tween as it shifts, snap them to a grid, 
+# and play the sound effect
 func _roll(dir: Vector3, time: float) -> void:
 	var half := TILE_SIZE * 0.5
 	var g := Vector3(grav)

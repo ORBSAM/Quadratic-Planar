@@ -1,5 +1,10 @@
 class_name EnvBuilder
 
+# =======
+# ENV BUILDER
+# Build the environment for the other realm.
+# =========
+
 # make
 # create the environment for the other realm!
 static func make(bg: Color, ambient_energy := 0.8, fog_density := 0.01) -> Environment:

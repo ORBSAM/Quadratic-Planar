@@ -1,13 +1,22 @@
 extends Node
 
+# =======
+# MAIN
+# Handles all starting logic, and some menu navigation. Helpful for menu tracking, especially
+# when the game is paused.
+# =========
+
 @export var menu_scene: PackedScene
 var menu: Node
 
-
+# _ready
+# start the level manager
 func _ready() -> void:
 	LevelManager.register_holder($LevelHolder)
 	show_menu()
 
+# show_menu
+# show the main menu
 func show_menu() -> void:
 	AudioManager.play_music(&"menu")
 	GameManager.enter_menu()
@@ -23,6 +32,8 @@ func show_menu() -> void:
 		AudioManager.play_music(&"level")
 		LevelManager.load_level(0))
 
+# leave_menu
+# when the player leaves a menu
 func leave_menu() -> void:
 	if menu:
 		menu.queue_free()

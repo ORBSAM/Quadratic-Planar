@@ -1,6 +1,12 @@
 class_name Level
 extends Node3D
 
+# =======
+# LEVEL LOGIC
+# Handles all the levels, in here. The levels all need the spikes, lasers, camera, and player handled
+# identically. The other realm and gravity flipping is also handled here as well.
+# =========
+
 # set the scenes for the following here as PackedScenes
 @export var player_scene: PackedScene
 @export var laser_emitter_scene: PackedScene

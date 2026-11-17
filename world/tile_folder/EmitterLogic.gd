@@ -1,6 +1,12 @@
 class_name LaserEmitter
 extends Node3D
 
+# =======
+# EMITTER LOGIC
+# Handles the laser that comes out of the "laser blocks". Called the emitter
+# as a separate object, but becomes one with the laser blocks when handled.
+# =========
+
 @export var max_cells := 20
 @export var on_time := 2.0
 @export var off_time := 1.0     # 0 = always on
@@ -11,6 +17,7 @@ var _clock := 0.0
 @export var realm := false
 
 @onready var beam: MeshInstance3D = $Lazer
+
 var _muzzle: GPUParticles3D
 var _impact: GPUParticles3D
 
@@ -19,6 +26,8 @@ var active := true
 var full_length := 0.0
 var hit_cells: Array[Vector3i] = []
 
+# _ready
+# prepare the lazers, and fire them when the world is loaded.
 func _ready() -> void:
 	add_to_group("Lazers")
 	level = _find_level()
@@ -32,24 +41,32 @@ func _ready() -> void:
 	level.realm_changed.connect(_on_realm_changed)
 	_on_realm_changed(level.in_realm)
 
+# configure
+# 
 func configure(s: Dictionary) -> void:
 	for k in s:
 		set(k, s[k])
 
+# _on_realm_changed
+# if the 
 func _on_realm_changed(_r: bool) -> void:
 	visible = (realm == level.in_realm)
 	if visible:
 		_recompute()    # floor_map has swapped, so it sees the right tiles
 
 # _beam_dir
+# figure out the beam's direction
 func _beam_dir() -> Vector3i:
 	var f := -global_basis.z
 	if absf(f.y) > 0.5:
-		# Vertical: use the paint's local right or forward instead
+		# vertical: use the paint's local right or forward instead
 		f = global_basis.x if absf(global_basis.x.y) < 0.5 else global_basis.y
 	f.y = 0.0
 	return Vector3i(f.normalized().round())
 
+# _make_particles
+# make the particles that emit at the end of the lazer when it collides with an object
+# or the player.
 func _make_particles(amount: int, life: float, dir: Vector3, spread: float,
 		speed: Vector2, quad: float, color: Color, world_space: bool) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
@@ -99,13 +116,17 @@ func _make_particles(amount: int, life: float, dir: Vector3, spread: float,
 	add_child(p)
 	return p
 
+# _build_fx
+# build the sparks and the soft glow that emits from the capsule mesh.
 func _build_fx() -> void:
-	# Hot sparks that bounce back toward the emitter from the beam's end
+	# hot sparks that bounce back toward the emitter from the beam's end
 	_impact = _make_particles(24, 0.45, Vector3(0, 0, 1), 70.0,
 		Vector2(1.5, 3.5), 0.09, Color(2.0, 0.6, 0.5), true)
-	# Soft glow puffing out of the emitter face
+	# soft glow puffing out of the emitter face
 	_muzzle = _make_particles(10, 0.5, Vector3(0, 0, -1), 25.0,
 		Vector2(0.2, 0.6), 0.22, Color(1.6, 0.2, 0.25), false)
+
+# _recompute
 
 func _recompute() -> void:
 	var dir := _beam_dir()
@@ -118,20 +139,25 @@ func _recompute() -> void:
 		hit_cells.append(cell)
 	full_length = float(hit_cells.size()) + 0.5
 	_set_length(full_length)
-	print("Laser ", name, " cell=", level.cube_cell(global_position), " dir=", dir, " covers ", hit_cells.size())
 
+# _find_level
+#
 func _find_level() -> Level:
 	var n := get_parent()
 	while n and not n is Level:
 		n = n.get_parent()
 	return n as Level
 
+# _set_length
+# set the length of the lazer, starting at the block's face
 func _set_length(length: float) -> void:
 	(beam.mesh as CapsuleMesh).height = length
 	beam.position = Vector3(0, 0, -(length * 0.5 + 0.5))   # start at the block's face
 	if _impact:
 		_impact.position = Vector3(0, 0, -length)
-	
+
+# _physics_Process
+# harm the player and handle the timer/clock of the timed lazers.
 func _physics_process(delta: float) -> void:
 	if not visible or level == null:
 		return

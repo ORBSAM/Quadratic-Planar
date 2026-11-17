@@ -99,7 +99,7 @@ func set_muffled(on: bool, time := 0.35) -> void:
 
 # play
 # pitch_var = random pitch spread (0.05 = +/-5%), keeps repeated sounds from feeling robotic
-func play(sound: StringName, volume_db := 0.0, pitch_var := 0.01, min_gap := 0.001) -> void:
+func play(sound: StringName, volume_db := 0.0, pitch_var := 0.01, min_gap := 0.04) -> void:
 	var stream := _get_stream(sound, _sfx)
 	if stream == null:
 		return

@@ -1,8 +1,16 @@
 extends Control
 
+# =======
+# SAVES SCREEN
+# Handles the save screen. Display the saves as a 3x3 grid, and show their information
+# alongside an icon.
+# =========
+
 @onready var back: Button = $Back
 @onready var gridSaves: GridContainer = $Grid
 
+# _ready
+# get all the saves and make a slot for each of them
 func _ready() -> void:
 	back.pressed.connect(ScreenManager.close)
 	for c in gridSaves.get_children():
@@ -10,6 +18,9 @@ func _ready() -> void:
 	for i in SaveManager.SLOTS:
 		gridSaves.add_child(_make_slot(i))
 
+# _make_slot
+# create a slot with the icon, the clickable icon button, the title, and the
+# timestamp in which the save was created.
 func _make_slot(i: int) -> Control:
 	var d := SaveManager.read_slot(i)
 	var box := VBoxContainer.new()

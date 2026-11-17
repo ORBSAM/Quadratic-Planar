@@ -1,5 +1,11 @@
 extends Camera3D
 
+# =======
+# CAMERA SCRIPT
+# Handle the unique camera within the game. Always centered on the player
+# and gives movement some umpfh.
+# =========
+
 @export var smoothing := 8.0
 @export var flip_time := 0.6
 @export_range(0.0, 1.0) var edge_pull := 0.0   # 0 = always centered, ~0.3 = gently resist the void
@@ -12,12 +18,14 @@ var _right: Vector3
 var _flip := 0.0
 var _tween: Tween
 
+# _ready
+# set the base and the right-ness of the camera
 func _ready() -> void:
 	_base_basis = global_basis
 	_right = _base_basis.x
 
 # _process
-# if
+# handle the camera as the player moves
 func _process(delta: float) -> void:
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("Player") as Node3D
@@ -47,6 +55,7 @@ func _process(delta: float) -> void:
 	global_position = global_position.lerp(focus + rot * _back_offset, 1.0 - exp(-smoothing * delta))
 
 # _on_grav_changed
+# when gravity changes, tween out the camera and set it back to normal once done.
 func _on_grav_changed(g: Vector3i) -> void:
 	if _tween:
 		_tween.kill()

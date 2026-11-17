@@ -1,14 +1,27 @@
 class_name BubbleField
 extends Node3D
 
+# =======
+# BUBBLE SPAWNER
+# Spawn the bubbles within the game world.
+# =========
+
 @export var bubble_scene: PackedScene
+
+# minimum bubbles, max bubbles
 @export var count_min := 5
 @export var count_max := 10
+# where can it go?
 @export var height_range := Vector2(0.8, 2.5)   # world y
+# how big can it get?
 @export var scale_range := Vector2(0.6, 1.2)
+
+# the paths for each of the worlds
 @export var floor_map_path: NodePath = ^"../Floor"
 @export var keep_clear_of: NodePath = ^"../PlayerSpawn"
 
+# _ready
+# spawn the bubbles in the overworld and the other realm. does not spawn on the ceiling
 func _ready() -> void:
 	var gm := get_node_or_null(floor_map_path) as GridMap
 	if gm == null:

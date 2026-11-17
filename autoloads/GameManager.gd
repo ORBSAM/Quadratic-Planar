@@ -1,5 +1,11 @@
 extends Node
 
+# =======
+# GAME MANAGER
+# Handles the game. Separate from main, which handles everything as a blanket safety
+# net. Primarily focused on handling the game's current state.
+# =========
+
 signal state_changed(new_state: State)
 enum State { MENU, PLAYING, DEAD, COMPLETE, PAUSED }
 

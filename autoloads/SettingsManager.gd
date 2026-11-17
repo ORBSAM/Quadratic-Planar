@@ -1,5 +1,11 @@
 extends Node
 
+# =======
+# SETTINGS MANAGER
+# Handles the settings (options). When the user changes any settings values, 
+# they are updated here, and stored in a config file
+# =========
+
 const PATH := "user://settings.cfg"
 var cfg := ConfigFile.new()
 
@@ -10,6 +16,7 @@ var brightness := 1.0
 var game_beaten := false
 
 # _ready
+# set the options accordingly per the config file
 func _ready() -> void:
 	cfg.load(PATH)
 	for key in ["toon", "music_volume", "sfx_volume", "brightness", "game_beaten"]:
@@ -25,18 +32,25 @@ func set_value(key: String, value: Variant, save := true) -> void:
 		cfg.save(PATH)
 	apply()
 
+# apply
+# set the parameters for both the audio and the shader
 func apply() -> void:
 	RenderingServer.global_shader_parameter_set("Toon", 1.0 if toon else 0.0)
 	_set_bus("Music", music_volume)
 	_set_bus("SFX", sfx_volume)
 
+# _set_bus
+# set the audio's bus
 func _set_bus(bus: String, vol: float) -> void:
 	var i := AudioServer.get_bus_index(bus)
 	if i == -1:
 		return
+	vol = clampf(vol, 0.0, 1.0)
 	AudioServer.set_bus_mute(i, vol <= 0.001)
 	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(vol, 0.001)))
 
+# apply_to_env
+# apply the toon shader to the environment
 func apply_to_env(e: Environment) -> void:
 	e.adjustment_enabled = true
 	e.adjustment_brightness = brightness

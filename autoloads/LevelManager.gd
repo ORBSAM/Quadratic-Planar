@@ -1,8 +1,18 @@
 extends Node
 
+# =========
+# LEVEL MANAGER
+# Autoload that handles the levels within the game. 
+# Has a list of all the valid levels below.
+# =========
+
+
 signal level_changed(number: int, total: int)
 signal game_finished
 
+# the list of the implemented levels.
+# PoC: 6 levels
+# final product: 9 levels + bonus levels
 const LEVELS: Array[String] = [
 	"res://world/levels/Level_Tutorial.tscn",
 	"res://world/levels/Level_01.tscn",
@@ -24,9 +34,13 @@ const TOTAL_LEVELS := 9
 # set false once 7-9 exist
 const POC_END := true
 
+# register_holder
+# 
 func register_holder(node: Node) -> void:
 	holder = node
 
+# load_level
+# find the level per the index in the list
 func load_level(i: int) -> void:
 	# fallback so you can still press F6 on a single level while testing
 	if holder == null:
@@ -41,26 +55,38 @@ func load_level(i: int) -> void:
 	holder.add_child(current)
 	level_changed.emit(index + 1, LEVELS.size())
 
+# reload_level
+# restart the level
 func reload_level() -> void:
 	load_level(index)
 
+# unload_level
+# unload the current level and remove it from the queue
 func unload_level() -> void:
 	if current:
 		current.queue_free()
 		current = null
 
+# real_level_number
+# don't count the tutorial
 func real_level_number() -> int:
 	# tutorial doesn't count toward "03 / 09"
 	return index   # tutorial = 0, Level_01 = 1
 
+# real_level_total
+# get the total, minus the tutorial
 func real_level_total() -> int:
 	return LEVELS.size() - 1
 
+# next_level
+# calculate the next level
 func next_level() -> void:
 	if index + 1 < LEVELS.size():
 		await load_level(index + 1)
 	else:
 		game_finished.emit()
 
+# is_last_built
+# is this the last level?
 func is_last_built() -> bool:
 	return index + 1 >= LEVELS.size()

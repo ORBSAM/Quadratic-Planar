@@ -3,8 +3,7 @@ extends Control
 # ======
 # CREDITS SCREEN
 # Handles credit screen logic.
-# =========
-
+# =======
 
 @export var scroll_speed := 55.0        # pixels per second
 @export var fast_multiplier := 5.0      # while holding Space/Enter or the mouse button

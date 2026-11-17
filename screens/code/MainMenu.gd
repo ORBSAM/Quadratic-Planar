@@ -27,6 +27,8 @@ var _t := 0.0
 var _base_pos: Vector3
 var _look_target: Vector3
 
+# _ready
+# start the main menu. especially the showcase camera.
 func _ready() -> void:
 	var lvl: Level = load(showcase_path).instantiate()
 	lvl.spawn_player = false
@@ -38,10 +40,9 @@ func _ready() -> void:
 		cam.global_transform = shot.global_transform
 	_base_pos = cam.global_position
 
-
+	# wire up the buttons
 	$UI/Buttons/NewGame.pressed.connect(_start)
 	$UI/Buttons/Quit.pressed.connect(get_tree().quit)
-	
 	$UI/Buttons/Credits.pressed.connect(_open.bind(credits_scene))
 	$UI/Buttons/Saves.pressed.connect(_open.bind(saves_scene))
 	$UI/Buttons/Options.pressed.connect(_open.bind(settings_scene))
@@ -60,6 +61,8 @@ func _process(delta: float) -> void:
 		+ right * sin(_t * 0.15) * drift.x \
 		+ up * sin(_t * 0.10) * drift.y
 
+# _open
+# when the main menu opens a scene, hide everything
 func _open(scene: PackedScene) -> void:
 	await ScreenManager.open(scene, &"menu")
 	$UI/Buttons.hide()

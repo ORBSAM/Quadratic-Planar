@@ -1,6 +1,11 @@
 class_name HintLabel
 extends Label3D
 
+# =======
+# HINT LABEL
+# handles the logic for the labels within the tutorial
+# =========
+
 # when will it be revealed?
 @export var reveal_distance := 4.0   # in tiles
 var _base_y: float
