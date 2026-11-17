@@ -4,9 +4,13 @@ signal level_changed(number: int, total: int)
 signal game_finished
 
 const LEVELS: Array[String] = [
-	# "res://world/levels/Level_Tutorial.tscn"
+	"res://world/levels/Level_Tutorial.tscn",
 	"res://world/levels/Level_01.tscn",
-	# "res://levels/floor_02.tscn", ...
+	"res://world/levels/Level_02.tscn",
+	"res://world/levels/Level_03.tscn",
+	"res://world/levels/Level_04.tscn",
+	"res://world/levels/Level_05.tscn",
+	"res://world/levels/Level_06.tscn"
 ]
 
 var pending_state := {}
@@ -14,6 +18,11 @@ var pending_state := {}
 var index := 0
 var current: Node
 var holder: Node
+			  
+# planned count, for the 06 / 09 counter
+const TOTAL_LEVELS := 9    
+# set false once 7-9 exist
+const POC_END := true
 
 func register_holder(node: Node) -> void:
 	holder = node
@@ -49,6 +58,9 @@ func real_level_total() -> int:
 
 func next_level() -> void:
 	if index + 1 < LEVELS.size():
-		load_level(index + 1)
+		await load_level(index + 1)
 	else:
 		game_finished.emit()
+
+func is_last_built() -> bool:
+	return index + 1 >= LEVELS.size()

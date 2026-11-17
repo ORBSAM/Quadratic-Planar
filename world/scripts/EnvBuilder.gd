@@ -1,5 +1,7 @@
 class_name EnvBuilder
 
+# make
+# create the environment for the other realm!
 static func make(bg: Color, ambient_energy := 0.8, fog_density := 0.01) -> Environment:
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR

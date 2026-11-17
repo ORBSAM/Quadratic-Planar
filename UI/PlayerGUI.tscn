@@ -21,18 +21,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Counter" type="Label" parent="CanvasLayer" unique_id=680128582]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -266.0
-offset_right = -13.0
-offset_bottom = 44.0
-grow_horizontal = 0
-text = "LEVEL LABEL"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1442933442]
 anchors_preset = 3
 anchor_left = 1.0
@@ -51,11 +39,41 @@ alignment = 2
 [node name="Save" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=399306945]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
+text = "S"
 
 [node name="Pause" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1263591883]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
+text = "P"
 
 [node name="Reload" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1692873730]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
+text = "R"
+
+[node name="CounterPanel" type="Panel" parent="CanvasLayer" unique_id=905047113]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -118.0
+offset_top = 3.0
+offset_right = -13.0
+offset_bottom = 48.0
+grow_horizontal = 0
+
+[node name="Counter" type="Label" parent="CanvasLayer/CounterPanel" unique_id=680128582]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.5
+offset_top = -22.0
+offset_right = 126.5
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LEVEL LABEL"
+horizontal_alignment = 1
+vertical_alignment = 1

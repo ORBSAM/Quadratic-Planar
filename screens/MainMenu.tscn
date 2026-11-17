@@ -76,9 +76,9 @@ text = "NEW GAME"
 script = ExtResource("7_geirg")
 
 [node name="LevelSelect" type="Button" parent="UI/Buttons" unique_id=1316946197]
-visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme = ExtResource("2_r2nfi")
 text = "LEVEL SELECT"
 script = ExtResource("7_geirg")
 

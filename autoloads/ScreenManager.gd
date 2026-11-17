@@ -10,6 +10,8 @@ const PAPER := Color("#E4E7EA")
 const BASE_ALPHA := {&"menu": 1.0, &"game": 0.9}   
 # game: faint hint of the level, menu: fully opaque
 
+var _curtain := ColorRect.new()
+
 
 var _stack: Array[Dictionary] = []
 var _busy := false
@@ -20,6 +22,17 @@ var context: StringName:
 func _ready() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS   # works while the game is paused
+	
+	_curtain.color = PAPER
+	_curtain.modulate.a = 0.0
+	_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_curtain)
+
+func fade_to(alpha: float, time: float) -> void:
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(_curtain, "modulate:a", alpha, time)
+	await tw.finished
 
 func is_open() -> bool:
 	return not _stack.is_empty()

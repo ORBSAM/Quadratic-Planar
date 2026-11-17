@@ -40,6 +40,9 @@ func _move(dir: Vector3) -> void:
 	for step in MAX_STEPS:
 		var next := level.cube_cell(global_position) + Vector3i(dir)
 		if level.blocks(next):
+			if level.get_rule(next).get("exit", false):
+				await _enter_door(dir)
+				return              # stay busy; the level is changing
 			break
 		_portal_used = false
 		await _roll(dir, SLIDE_ROLL_TIME if sliding else ROLL_TIME)
@@ -73,12 +76,18 @@ func _roll(dir: Vector3, time: float) -> void:
 	await tween.finished
 	_snap_to_grid()
 
+# _settle
+# handles every single block for every step (when the player "settles")
+# the maximum steps that are handled are 64
 func _settle() -> StringName:
 	for i in 64:   # bounded: falls and flips can chain
 		var cell := level.cube_cell(global_position)
-		var inside := level.get_rule(cell)          # tile the cube is in (side entry)
-		var below := level.get_rule(cell + grav)    # tile it's standing on
-
+		# tile the cube is in (side entry)
+		var inside := level.get_rule(cell)
+		# tile it's standing on; tile right below it
+		var below := level.get_rule(cell + grav)
+		# if the rule for the current block is realm transitioning
+		# then, toggle the realm
 		if (inside.get("portal", false) or below.get("portal", false)) and not _portal_used:
 			if level.can_toggle_realm(cell, grav):
 				_portal_used = true
@@ -90,6 +99,7 @@ func _settle() -> StringName:
 			grav_changed.emit(grav)
 			continue
 		
+		# if the
 		if not level.has_support(cell, grav):
 			await _step(grav)
 			if not level.in_bounds(level.cube_cell(global_position)):
@@ -98,13 +108,20 @@ func _settle() -> StringName:
 			continue
 			
 		var spike_hit := level.is_deadly_top(cell + grav, grav) or level.spike_kills(cell + grav, grav)
-
+		# if the tiles have the following rules:
+		
+		# if the tile's deadly or it's a spike:
 		if below.get("deadly", false) or spike_hit:
 			await _die()
+			# player dies
 			return &"dead"
-		if below.get("exit", false):
+		# but, if it's an exit block...
+		# SET THIS FOR IT TO COUNT FOR BLOCKS IT TOUCHES, not just blocks below it
+		if below.get("exit", false) or inside.get("exit", false):
 			GameManager.complete_level()
+			# level's complete
 			return &"won"
+		# but if the block flips gravity, then flip gravity
 		if below.get("flip_gravity", false):
 			grav = -grav
 			continue              # next pass: no support on the new side, so it falls that way
@@ -147,3 +164,13 @@ func _die() -> void:
 	await tween.finished
 	await get_tree().create_timer(0.1).timeout
 	GameManager.restart()
+
+# _enter_door
+# trigger fade when the user enters the green door at the end of level
+func _enter_door(dir: Vector3) -> void:
+	GameManager.complete_level()     # not awaited: the fade runs while the cube animates
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(self, "global_position", global_position + dir * 0.6, 0.35)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_property(self, "scale", Vector3.ONE * 0.5, 0.35)
+	await tw.finished

@@ -11,5 +11,5 @@ func _ready() -> void:
 func _on_level_changed(_n: int, _t: int) -> void:
 	var lvl := LevelManager.current as Level
 	var tutorial := lvl != null and lvl.is_tutorial
-	$CanvasLayer/Counter.text = "TUTORIAL" if tutorial else "%02d / %02d" % [LevelManager.index, LevelManager.LEVELS.size() - 1]
+	$CanvasLayer/CounterPanel/Counter.text = "TUTORIAL" if tutorial else "%02d / %02d" % [LevelManager.index, LevelManager.TOTAL_LEVELS]
 	$CanvasLayer/HBoxContainer/Reload.disabled = lvl != null and not lvl.allow_reload

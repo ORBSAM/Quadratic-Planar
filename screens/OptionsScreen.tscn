@@ -27,14 +27,18 @@ grow_vertical = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2129508226]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
+anchors_preset = -1
+anchor_left = 0.22000001
+anchor_top = 0.5
+anchor_right = 0.22000001
+anchor_bottom = 0.5
+offset_left = 0.5599823
+offset_top = -131.0
+offset_right = 487.56
+offset_bottom = 131.0
 grow_vertical = 2
 
 [node name="Buttons" type="VBoxContainer" parent="CenterContainer" unique_id=801995634]
-custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
@@ -84,14 +88,14 @@ text = "SHADER"
 [node name="ToonCheck" type="CheckBox" parent="CenterContainer/Buttons/Shader" unique_id=750674670]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.085
-anchor_top = -0.565
-anchor_right = 1.085
-anchor_bottom = -0.565
-offset_left = -8.014999
-offset_top = 7.995
-offset_right = 21.985
-offset_bottom = 38.995
+anchor_left = 2.8730001
+anchor_top = 0.5
+anchor_right = 2.8730001
+anchor_bottom = 0.5
+offset_left = -13.983032
+offset_top = -14.5
+offset_right = 16.016968
+offset_bottom = 16.5
 
 [node name="Back" type="Button" parent="CenterContainer/Buttons" unique_id=925662428]
 custom_minimum_size = Vector2(0, 50)
