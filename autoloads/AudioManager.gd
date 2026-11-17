@@ -4,7 +4,7 @@ extends Node
 const SFX_DIR := "res://audio/sfx/"
 const MUSIC_DIR := "res://audio/music/"
 const POOL_SIZE := 12
-const EXTENSIONS := ["ogg", "mp3"]
+const EXTENSIONS := ["ogg", "mp3", "wav"]
 
 const MUSIC_TRIM_DB := -6.0
 const SFX_TRIM_DB := -12.0
@@ -34,10 +34,13 @@ var _music_tween: Tween
 # prepare the music
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS    # sounds and fades keep working while paused
+	# create SFX and Music buses
 	_ensure_bus("SFX")
 	_ensure_bus("Music")
+	# check the directory
 	_scan(SFX_DIR, _sfx)
 	_scan(MUSIC_DIR, _music)
+	# add a limiter and handle muffling for the pause menus
 	_add_limiter()
 	_setup_muffle()
 
@@ -53,13 +56,17 @@ func _ready() -> void:
 		add_child(m)
 	_music_active = _music_a
 
+# _process
+# debug: checks to make sure that the audio isn't too loud; goes beyond 0dB
 func _process(_d: float) -> void:
-	if Engine.get_process_frames() % 60 == 0: # Check every 60 frames instead of 20
+	if Engine.get_process_frames() % 60 == 0: # check every 60 frames instead of 20
 		var peak := maxf(AudioServer.get_bus_peak_volume_left_db(0, 0),
 				AudioServer.get_bus_peak_volume_right_db(0, 0))
-		if peak > 0.0: # Only warn if it's genuinely clipping past 0dB
+		if peak > 0.0: # only warn if it's genuinely clipping past 0dB
 			print("WARNING: Audio clipping at ", peak, " dB")
 
+# _add_limiter
+# create a limiter for the audio
 func _add_limiter() -> void:
 	var cls := "AudioEffectHardLimiter" if ClassDB.class_exists("AudioEffectHardLimiter") else "AudioEffectLimiter"
 	if not ClassDB.class_exists(cls):
@@ -72,11 +79,15 @@ func _add_limiter() -> void:
 		lim.ceiling_db = -1.0
 	AudioServer.add_bus_effect(0, lim)
 
+# _setup_muffle
+# add the muffle effect (lowpassfilter) to the music only
 func _setup_muffle() -> void:
 	_lowpass = AudioEffectLowPassFilter.new()
 	_lowpass.cutoff_hz = MUFFLE_OPEN_HZ
 	AudioServer.add_bus_effect(AudioServer.get_bus_index("Music"), _lowpass)
 
+# set_muffled
+# set the muffler for the pause process
 func set_muffled(on: bool, time := 0.35) -> void:
 	if _muffle_tween:
 		_muffle_tween.kill()
@@ -145,7 +156,7 @@ func stop_music(fade := 1.0) -> void:
 # --- Internals ---------------------------------------------------------
 
 # _get_stream
-# 
+# get the audio
 func _get_stream(sound: StringName, lib: Dictionary) -> AudioStream:
 	if not lib.has(sound):
 		if not _warned.has(sound):
@@ -158,6 +169,7 @@ func _get_stream(sound: StringName, lib: Dictionary) -> AudioStream:
 	return _cache[path]
 
 # _scan
+# look for the audio in the directories
 func _scan(dir_path: String, into: Dictionary) -> void:
 	var dir := DirAccess.open(dir_path)
 	if dir == null:
@@ -169,6 +181,7 @@ func _scan(dir_path: String, into: Dictionary) -> void:
 			into[StringName(clean.get_basename())] = dir_path + clean
 
 # _set_loop
+# set the loop
 func _set_loop(stream: AudioStream) -> void:
 	if stream is AudioStreamWAV:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -176,6 +189,7 @@ func _set_loop(stream: AudioStream) -> void:
 		stream.loop = true
 		
 # _ensure_bus
+# create a master bus in any case
 func _ensure_bus(bus: String) -> void:
 	if AudioServer.get_bus_index(bus) != -1:
 		return

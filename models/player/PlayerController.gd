@@ -132,7 +132,10 @@ func _settle() -> StringName:
 			AudioManager.play(&"flip")
 			grav = -grav
 			continue              # next pass: no support on the new side, so it falls that way
-		return &"slide" if below.get("slide", false) else &"ok"
+		if below.get("slide", false):
+			AudioManager.play(&"ice")
+			return &"slide"
+		else: &"ok"
 	return &"ok"
 
 # _step
