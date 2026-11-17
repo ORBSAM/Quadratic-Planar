@@ -30,8 +30,6 @@ func _set_text_color(c: Color) -> void:
 		add_theme_color_override(n, c)
 
 func _hover(on: bool) -> void:
-	#if on:
-	#	AudioManager.play(&"tick")
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(bar, "scale:x", 1.0 if on else 0.0, 0.2)
 	tw.tween_method(_set_text_color, get_theme_color("font_color"), ink if on else idle, 0.2)

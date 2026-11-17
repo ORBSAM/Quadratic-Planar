@@ -6,11 +6,13 @@ var base_x := 0.0
 var speed := 40.0
 var pop_on_hover := false
 var _t := randf() * TAU
+var interactive := true
 var _popped := false
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	mouse_entered.connect(func(): if pop_on_hover: pop())
+	mouse_filter = Control.MOUSE_FILTER_STOP if interactive else Control.MOUSE_FILTER_IGNORE
+	if interactive:
+		mouse_entered.connect(func(): if pop_on_hover: pop())
 
 func _process(delta: float) -> void:
 	_t += delta

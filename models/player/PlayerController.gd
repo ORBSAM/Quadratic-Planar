@@ -54,6 +54,8 @@ func _move(dir: Vector3) -> void:
 			break
 	is_busy = false
 
+# _roll
+#
 func _roll(dir: Vector3, time: float) -> void:
 	var half := TILE_SIZE * 0.5
 	var g := Vector3(grav)
@@ -74,7 +76,10 @@ func _roll(dir: Vector3, time: float) -> void:
 		0.0, PI / 2.0, time
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
+	
 	_snap_to_grid()
+	
+	AudioManager.play(&"roll")
 
 # _settle
 # handles every single block for every step (when the player "settles")
@@ -90,6 +95,7 @@ func _settle() -> StringName:
 		# then, toggle the realm
 		if (inside.get("portal", false) or below.get("portal", false)) and not _portal_used:
 			if level.can_toggle_realm(cell, grav):
+				AudioManager.play(&"portal")
 				_portal_used = true
 				await level.toggle_realm(self)
 				continue
@@ -123,16 +129,21 @@ func _settle() -> StringName:
 			return &"won"
 		# but if the block flips gravity, then flip gravity
 		if below.get("flip_gravity", false):
+			AudioManager.play(&"flip")
 			grav = -grav
 			continue              # next pass: no support on the new side, so it falls that way
 		return &"slide" if below.get("slide", false) else &"ok"
 	return &"ok"
 
+# _step
+# handle a step
 func _step(v: Vector3i, time := 0.09) -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "global_position", global_position + Vector3(v) * TILE_SIZE, time)
 	await tw.finished
 
+# _fall_out
+# if the player falls out, restart the level.
 func _fall_out() -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "global_position:y", global_position.y + grav.y * 10.0, 0.6)\
@@ -140,6 +151,8 @@ func _fall_out() -> void:
 	await tw.finished
 	GameManager.restart()
 
+# _snap_to_grid
+# keep the player on the 1x1 cube grid.
 func _snap_to_grid() -> void:
 	var t := global_transform
 	# cell centers sit at half-integers
@@ -149,20 +162,28 @@ func _snap_to_grid() -> void:
 	t.basis = Basis(t.basis.x.round(), t.basis.y.round(), t.basis.z.round())
 	global_transform = t
 
+# kill
+# if already dead, ignore. otherwise, proceed with killing/dying.
 func kill() -> void:
 	if dying:
 		return
 	dying = true
 	_die()
 
+# _die
+# plays a dying animation when the player "dies"
 func _die() -> void:
 	# paper-crumple: flatten and shrink, then reset (~0.5s total)
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(self, "scale", Vector3(0.1, 0.02, 0.1), 0.4)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.tween_property(self, "rotation:y", rotation.y + PI, 0.4)
+	
 	await tween.finished
+	AudioManager.play(&"die")
 	await get_tree().create_timer(0.1).timeout
+	
+	
 	GameManager.restart()
 
 # _enter_door

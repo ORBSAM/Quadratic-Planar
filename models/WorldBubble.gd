@@ -19,7 +19,7 @@ func _on_body(body: Node3D) -> void:
 
 func pop() -> void:
 	set_deferred("monitoring", false)
-	# AudioManager.play(&"pop")
+	AudioManager.play(&"bubble_pop")
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(self, "scale", Vector3.ONE * 1.5, 0.12)
 	await tw.finished

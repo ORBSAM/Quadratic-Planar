@@ -37,10 +37,11 @@ func fade_to(alpha: float, time: float) -> void:
 func is_open() -> bool:
 	return not _stack.is_empty()
 
-func open(scene: PackedScene, ctx: StringName = &"menu") -> void:
+func open(scene: PackedScene, ctx: StringName = &"menu", bubbles_interactive := false) -> void:
 	if scene == null:
 		push_error("ScreenManager.open: scene is null")
 		return
+	
 	var shell := Control.new()
 	shell.process_mode = Node.PROCESS_MODE_ALWAYS
 	shell.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -52,12 +53,18 @@ func open(scene: PackedScene, ctx: StringName = &"menu") -> void:
 	base.set_anchors_preset(Control.PRESET_FULL_RECT)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shell.add_child(base)
-	shell.add_child(BACKDROP.instantiate())
+	
+	var backdrop := BACKDROP.instantiate()
+	backdrop.interactive = bubbles_interactive   # set before add_child, since _spawn runs in _ready
+	shell.add_child(backdrop)
+	
 	var screen := scene.instantiate()
+	for cl in screen.find_children("*", "CanvasLayer", true, false):
+		push_warning("Screen '%s' contains a CanvasLayer (%s)." % [screen.name, screen.get_path_to(cl)])
 	shell.add_child(screen)
-	screen.move_to_front()
+	
 	if screen is Control:
-		screen.mouse_filter = Control.MOUSE_FILTER_IGNORE   # don't block bubble popping
+		screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shell)
 
 	var below = _stack.back() if not _stack.is_empty() else null
@@ -68,8 +75,6 @@ func open(scene: PackedScene, ctx: StringName = &"menu") -> void:
 	await tw.finished
 	if below and is_instance_valid(below.shell):
 		below.shell.visible = false
-	
-	_hunt_overlays(shell)
 
 func close() -> void:
 	if _stack.is_empty():
@@ -110,17 +115,3 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open() and event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
-
-func _hunt_overlays(shell: Control) -> void:
-	await get_tree().process_frame
-	var vp := get_viewport().get_visible_rect().size
-	for c: Control in shell.find_children("*", "Control", true, false):
-		var r := c.get_global_rect()
-		if r.size.x < vp.x * 0.9 or r.size.y < vp.y * 0.9:
-			continue
-		var info := ""
-		if c is ColorRect:
-			info = " color=" + str(c.color)
-		elif c is Panel or c is PanelContainer:
-			info = " (draws a stylebox)"
-		print("FULLSCREEN: ", shell.get_path_to(c), " ", c.get_class(), info, " modulate.a=", c.modulate.a)

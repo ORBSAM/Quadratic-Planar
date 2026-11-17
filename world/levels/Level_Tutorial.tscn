@@ -16,6 +16,8 @@ script = ExtResource("1_aj86k")
 player_scene = ExtResource("2_6rofe")
 laser_emitter_scene = ExtResource("3_7kpir")
 timed_spike_scene = ExtResource("4_qp7dk")
+is_tutorial = true
+allow_reload = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1852191351]
 environment = ExtResource("4_k1bp8")

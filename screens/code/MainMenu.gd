@@ -64,13 +64,6 @@ func _open(scene: PackedScene) -> void:
 	await ScreenManager.open(scene, &"menu")
 	$UI/Buttons.hide()
 
-# _hover
-# make the buttons hover
-#func _hover(b: Button, on: bool) -> void:
-#	var tw := create_tween().set_parallel(true)
-#	tw.tween_property(b, "position:x", 16.0 if on else 0.0, 0.15)
-#	tw.tween_property(b, "modulate:a", 1.0 if on else 0.6, 0.15)
-
 # _start
 # start the button tweening
 func _start() -> void:

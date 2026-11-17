@@ -4,6 +4,8 @@ extends Node
 @export var bubble_shader: Shader = preload("res://UI/shaders/Bubble.gdshader")
 @export var max_bubbles := 14
 @export var pop_on_hover := false
+@export var interactive := false
+
 
 @onready var bubbles: Control = $Bubbles
 
@@ -37,6 +39,7 @@ func _spawn(scatter := false) -> void:
 	b.base_x = randf_range(0.0, view.x - d)
 	b.position = Vector2(b.base_x, randf_range(0.0, view.y) if scatter else view.y + d)
 	b.speed = randf_range(25.0, 60.0) * (1.4 - d / 200.0)   # small ones rise faster
+	b.interactive = interactive
 	b.pop_on_hover = pop_on_hover
 
 	var rect := ColorRect.new()

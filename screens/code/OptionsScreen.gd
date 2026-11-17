@@ -20,8 +20,7 @@ func _ready() -> void:
 	SFXSlider.value_changed.connect(func(v: float) -> void:
 		SettingsManager.set_value("sfx_volume", v, false))
 	SFXSlider.drag_ended.connect(func(_changed: bool) -> void:
-		SettingsManager.set_value("sfx_volume", SFXSlider.value)
-		AudioManager.play(&"tick"))    # preview the new volume
+		SettingsManager.set_value("sfx_volume", SFXSlider.value))
 
 	ToonCheck.toggled.connect(func(on: bool) -> void:
 		SettingsManager.set_value("toon", on))

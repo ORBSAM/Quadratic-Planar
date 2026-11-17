@@ -48,12 +48,16 @@ func pause() -> void:
 		return
 	_set_state(State.PAUSED)
 	ScreenManager.open(PAUSE_SCREEN, &"game")
+	AudioManager.set_muffled(true)
+
 	get_tree().paused = true
 
 # _on_screen_emptied
 # unpause, and make sure that the game's in the playing state
 func _on_screens_emptied() -> void:
-	get_tree().paused = false          # unconditional, so it can never stay stuck
+	# unconditional, so it can never stay stuck
+	get_tree().paused = false
+	AudioManager.set_muffled(false)
 	if state == State.PAUSED:
 		_set_state(State.PLAYING)
 
@@ -81,7 +85,7 @@ func complete_level() -> void:
 	if state != State.PLAYING:
 		return
 	_set_state(State.COMPLETE)
-	# AudioManager.play(&"complete")
+	AudioManager.play(&"complete")
 	await get_tree().create_timer(0.3).timeout    # let the cube slide into the door
 	await ScreenManager.fade_to(1.0, 0.45)
 
