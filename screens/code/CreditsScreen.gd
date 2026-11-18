@@ -11,35 +11,42 @@ extends Control
 
 # [style, text]. Styles: title, heading, name, text, space
 const CREDITS := [
-	["title", "YOUR GAME TITLE"],
+	["title", "Quadratic Planar"],
 	["space", ""],
 	["heading", "Design & Programming"],
-	["name", "Your Name"],
+	["name", "Sam Urgo"],
 	["space", ""],
 	["heading", "Music & Sound"],
-	["name", "Artist, Track Name (source / license)"],
-	["space", ""],
-	["heading", "Fonts"],
-	["name", "Font Name (OFL)"],
+	["name", "Universfield, Calm Ambient (Pixabay / license)"],
+	["name", "marlowemusic, Dreamy Ambient (Pixabay / license)"],
+	["name", "aceeldon, Click Button (Pixabay / license)"],
+	["name", "Joe Bou Khalil, micro-transient-balloon-burst-a-procedural-sound-design (Pixabay / license)"],
+	["name", "lesiakower, minimalist-button-hover-sound-effect (Pixabay / license)"],
+	["name", "Checholio, Golpe Ardilla (Creazilla / license)"],
+	["name", "Freesound Community, Circuit Breaker (3 DP) (Pixabay / license)"],
+	["name", "Freesound Community, Crumple (Pixabay / license)"],
+	["name", "Freesound Gamestudio Material, Level Complete (Pixabay / license)"],
+	["name", "brvhrtz, phantom-signal-reverse (Pixabay / license)"],
 	["space", ""],
 	["heading", "Made With"],
 	["name", "Godot Engine"],
 	["space", ""],
-	["text", "Thanks for playing"],
+	["heading", "Thanks for playing"],
 ]
 
 # styles for the different parts of the credits
 const STYLES := {
 	"title":   {"size": 44, "gap": 10},
 	"heading": {"size": 26, "gap": 4},
-	"name":    {"size": 20, "gap": 2},
-	"text":    {"size": 20, "gap": 2},
+	"name":    {"size": 15, "gap": 2},
+	"text":    {"size": 10, "gap": 2},
 }
 
 var _running := false
 var _finished := false
 
 # _ready
+# prepare the scene for the credits
 func _ready() -> void:
 	$Back.pressed.connect(ScreenManager.close)
 	_build()
@@ -49,6 +56,8 @@ func _ready() -> void:
 	$Clip/Content.position.y = $Clip.size.y
 	_running = true
 
+# _build
+# build the credits within the content container
 func _build() -> void:
 	var content: VBoxContainer = $Clip/Content
 	content.add_theme_constant_override("separation", 10)
@@ -68,11 +77,17 @@ func _build() -> void:
 			l.modulate = Color(1, 1, 1, 0.65)     # headings recede a little
 		content.add_child(l)
 
+# _process
+# take user input to speed up the credits, change width if the window resizes,
+# and when done, close the credits screen
 func _process(delta: float) -> void:
 	if not _running:
 		return
+		
+	# keep it full width if the window resizes
 	var content: Control = $Clip/Content
-	content.size.x = $Clip.size.x             # keep it full width if the window resizes
+	content.size.x = $Clip.size.x         
+	  
 	var speed := scroll_speed
 	if Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		speed *= fast_multiplier

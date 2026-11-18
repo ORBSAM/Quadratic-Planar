@@ -2,27 +2,47 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8oe5q"]
 bg_color = Color(1.3837591e-07, 0.13736895, 0.137369, 0.03529412)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oif7t"]
 bg_color = Color(0.050827175, 0.26506072, 0.9999065, 0.03529412)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
 shadow_size = 2
 shadow_offset = Vector2(5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y338e"]
-bg_color = Color(0.5629962, 0.7039251, 1, 0.03529412)
+bg_color = Color(0.2901961, 0.34509805, 0.40784314, 0.11372549)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
 shadow_size = 2
 shadow_offset = Vector2(5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2nfi"]
-bg_color = Color(0.388552, 0.5769048, 0.99999446, 0.03529412)
+bg_color = Color(0.2901961, 0.34509805, 0.40784314, 0.22745098)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
 shadow_size = 2
 shadow_offset = Vector2(5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gy56q"]
 bg_color = Color(0.69041634, 0.7934268, 1, 0.03529412)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 shadow_color = Color(0.41568628, 0.59607846, 1, 0.039215688)
 shadow_size = 2
 shadow_offset = Vector2(5, 5)

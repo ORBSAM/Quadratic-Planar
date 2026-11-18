@@ -135,3 +135,14 @@ func save_current() -> void:
 func _set_state(s: State) -> void:
 	state = s
 	state_changed.emit(s)
+	
+# play_level
+# load the level the user wants to access
+func play_level(i: int) -> void:
+	ScreenManager.close_all()                  # also unpauses
+	var main := get_tree().current_scene
+	if state == State.MENU:
+		main.leave_menu()
+	start_game()
+	AudioManager.play_music(&"level")
+	LevelManager.load_level(i)

@@ -6,12 +6,11 @@ extends Node
 # Has a list of all the valid levels below.
 # =========
 
-
 signal level_changed(number: int, total: int)
 signal game_finished
 
 # the list of the implemented levels.
-# PoC: 6 levels
+# PoC: 5 levels
 # final product: 9 levels + bonus levels
 const LEVELS: Array[String] = [
 	"res://world/levels/Level_Tutorial.tscn",
@@ -19,8 +18,8 @@ const LEVELS: Array[String] = [
 	"res://world/levels/Level_02.tscn",
 	"res://world/levels/Level_03.tscn",
 	"res://world/levels/Level_04.tscn",
-	"res://world/levels/Level_05.tscn",
-	"res://world/levels/Level_06.tscn"
+	# "res://world/levels/Level_05.tscn",
+	# "res://world/levels/Level_06.tscn"
 ]
 
 var pending_state := {}
@@ -30,9 +29,7 @@ var current: Node
 var holder: Node
 			  
 # planned count, for the 06 / 09 counter
-const TOTAL_LEVELS := 9    
-# set false once 7-9 exist
-const POC_END := true
+const TOTAL_LEVELS := 12    
 
 # register_holder
 # 

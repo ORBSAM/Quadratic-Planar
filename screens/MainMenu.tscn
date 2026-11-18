@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://xmqsnp11qig8" path="res://screens/shaders/MainMenuBackShader.gdshader" id="2_tder3"]
 [ext_resource type="PackedScene" uid="uid://bg57vpx4d1ikw" path="res://screens/SavesScreen.tscn" id="3_geirg"]
 [ext_resource type="PackedScene" uid="uid://b1gj76nxmp4me" path="res://screens/OptionsScreen.tscn" id="4_uwhve"]
+[ext_resource type="PackedScene" uid="uid://cwahwsyak7srb" path="res://screens/LevelSelectScreen.tscn" id="5_uwhve"]
 [ext_resource type="Script" uid="uid://bsnmxjw4kj4fr" path="res://screens/code/ButtonLogic.gd" id="7_geirg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r2nfi"]
@@ -20,6 +21,7 @@ showcase_path = "uid://bhf6sghvqwpy1"
 credits_scene = ExtResource("2_iepgy")
 saves_scene = ExtResource("3_geirg")
 settings_scene = ExtResource("4_uwhve")
+level_select_scene = ExtResource("5_uwhve")
 
 [node name="Showcase" type="Node3D" parent="." unique_id=23893677]
 
@@ -64,6 +66,8 @@ alignment = 1
 
 [node name="Title" type="Label" parent="UI/Buttons" unique_id=2019475326]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.105882354, 0.22745098, 0.41960785, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0.34509805, 0.40784314, 0.61960787)
 text = "QUADRATIC PLANAR"
 horizontal_alignment = 1
 uppercase = true

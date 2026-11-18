@@ -113,6 +113,7 @@ func _settle() -> StringName:
 				continue
 		
 		if below.get("flip_gravity", false):
+			AudioManager.play(&"flip")
 			grav = -grav
 			grav_changed.emit(grav)
 			continue
@@ -141,7 +142,6 @@ func _settle() -> StringName:
 			return &"won"
 		# but if the block flips gravity, then flip gravity
 		if below.get("flip_gravity", false):
-			AudioManager.play(&"flip")
 			grav = -grav
 			continue              # next pass: no support on the new side, so it falls that way
 		if below.get("slide", false):

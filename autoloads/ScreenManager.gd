@@ -1,5 +1,10 @@
-# screen_manager.gd (autoload "ScreenManager")
 extends CanvasLayer
+
+# =======
+# SCREEN MANAGER
+# Handles every screen in the game, and helps them route back to the appropriate screens
+# wherever necessary. Also handles some audio and the bubble overlay seen on most screens.
+# =======
 
 signal emptied   # fires the moment the last screen starts closing
 
@@ -96,11 +101,6 @@ func close_all() -> void:
 		e.shell.queue_free()
 	_stack.clear()
 	emptied.emit()
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and is_open():
-		print("--- click at ", event.position, "  shells in stack: ", _stack.size())
-		_dump(_stack.back().shell, 0)
 
 func _dump(n: Node, depth: int) -> void:
 	var line := "  ".repeat(depth) + n.name + " (" + n.get_class() + ")"

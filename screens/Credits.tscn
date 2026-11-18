@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmql1k0itbmwh"]
 
 [ext_resource type="Script" uid="uid://ch5e7l45f5bpt" path="res://screens/code/CreditsScreen.gd" id="1_8ga8i"]
+[ext_resource type="StyleBox" uid="uid://dmyejjjjj8yu1" path="res://UI/themes/UI_panels_theme.tres" id="2_52jsi"]
 
 [node name="CreditsScreen" type="Control" unique_id=944153012]
 layout_mode = 3
@@ -23,6 +24,7 @@ offset_right = 434.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_styles/panel = ExtResource("2_52jsi")
 
 [node name="Clip" type="Control" parent="." unique_id=1100535057]
 clip_contents = true

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cwahwsyak7srb"]
+
+[ext_resource type="Script" uid="uid://buwop3driwsd0" path="res://screens/code/LevelSelectLogic.gd" id="1_0sxmc"]
+
+[node name="LevelSelect" type="Control" unique_id=1430682121]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0sxmc")
+
+[node name="Grid" type="GridContainer" parent="." unique_id=1224041827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 55.0
+offset_top = 42.0
+offset_right = -61.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="SaveIcon" type="TextureRect" parent="Grid" unique_id=1992968395]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+
+[node name="Information" type="Label" parent="Grid/SaveIcon" unique_id=1946749625]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -73.0
+offset_right = 73.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.105882354, 0.22745098, 0.41960785, 1)
+text = "TITLE / TIMESTAMP"
+
+[node name="Back" type="Button" parent="." unique_id=1397685311]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+offset_top = -44.0
+offset_right = -27.0
+offset_bottom = -13.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "BACK"

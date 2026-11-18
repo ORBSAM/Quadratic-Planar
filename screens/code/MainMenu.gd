@@ -11,11 +11,14 @@ signal start_requested
 # e.g. floor_03.tscn, whichever level looks best
 
 # set it as a string, for now
-@export_file("*.tscn") var showcase_path := "res://world/levels/Level_01.tscn"
+@export_file("*.tscn") var showcase_path := "res://world/levels/Level_04.tscn"
 
+# the various screen scenes
 @export var credits_scene: PackedScene
 @export var saves_scene: PackedScene
 @export var settings_scene: PackedScene
+@export var level_select_scene: PackedScene
+
 
 @export var view_size := 16.0          # ortho size; raise to see more of the level
 @export var drift := Vector2(1.2, 0.4) # sideways, up/down
@@ -27,6 +30,11 @@ var _t := 0.0
 var _base_pos: Vector3
 var _look_target: Vector3
 
+# _refresh_buttons
+# refresh the buttons to see if the game has been beaten
+func _refresh_buttons() -> void:
+	$UI/Buttons/LevelSelect.visible = SettingsManager.game_beaten
+
 # _ready
 # start the main menu. especially the showcase camera.
 func _ready() -> void:
@@ -34,7 +42,7 @@ func _ready() -> void:
 	lvl.spawn_player = false
 	$Showcase.add_child(lvl)
 
-	# Reuse the level's own camera angle, then hide it
+	# reuse the level's own camera angle, then hide it
 	var shot := lvl.get_node_or_null("MenuShot") as Node3D
 	if shot:
 		cam.global_transform = shot.global_transform
@@ -46,10 +54,15 @@ func _ready() -> void:
 	$UI/Buttons/Credits.pressed.connect(_open.bind(credits_scene))
 	$UI/Buttons/Saves.pressed.connect(_open.bind(saves_scene))
 	$UI/Buttons/Options.pressed.connect(_open.bind(settings_scene))
-	$UI/Buttons/LevelSelect.visible = SettingsManager.game_beaten
+	$UI/Buttons/LevelSelect.pressed.connect(_open.bind(level_select_scene))
+	
+	# refresh every so often to check if the game's beaten
+	# so that the level select button can be shown
+	_refresh_buttons()
 	
 	ScreenManager.emptied.connect(func() -> void:
-		$UI/Buttons.show())
+		$UI/Buttons.show()
+		_refresh_buttons())
 
 # _process
 # handle button physics

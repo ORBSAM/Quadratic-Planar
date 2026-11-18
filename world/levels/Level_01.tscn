@@ -53,7 +53,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, -1, 0)
 
 [node name="MenuShot" type="Marker3D" parent="." unique_id=1921598573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.581572, 1.3702726, 11.578477)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1429205, 1.3702726, -0.55733395)
 
 [node name="RealmFloor" type="GridMap" parent="." unique_id=607887302]
 mesh_library = ExtResource("4_qlnyb")

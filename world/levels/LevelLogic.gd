@@ -60,7 +60,6 @@ func _ready() -> void:
 	var ys := []
 	for c in realm_map.get_used_cells():
 		if c.y not in ys: ys.append(c.y)
-	print("realm y rows: ", ys)
 
 	_base_env = world_env.environment.duplicate()
 	world_env.environment = _base_env.duplicate()    # never mutate the shared .tres
@@ -117,7 +116,6 @@ func can_toggle_realm(cell: Vector3i, grav: Vector3i) -> bool:
 	var dest := cell + _cell_shift()
 	var here := _item_name(t.get_cell_item(dest), t)
 	var under := _item_name(t.get_cell_item(dest + grav), t)
-	print("portal: dest=", dest, " here='", here, "' under='", under, "'")
 	if here != &"" and not TileRules.get_rule(here).get("passable", false):
 		return false
 	return under != &""

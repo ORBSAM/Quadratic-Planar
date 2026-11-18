@@ -7,7 +7,7 @@ const POOL_SIZE := 12
 const EXTENSIONS := ["ogg", "mp3", "wav"]
 
 const MUSIC_TRIM_DB := -6.0
-const SFX_TRIM_DB := -12.0
+const SFX_TRIM_DB := -15.0
 
 const MUFFLE_OPEN_HZ := 20500.0
 const MUFFLE_CLOSED_HZ := 900.0

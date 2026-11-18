@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://b1gj76nxmp4me"]
 
 [ext_resource type="Script" uid="uid://bjo2ljt7ohd5v" path="res://screens/code/OptionsScreen.gd" id="1_v8e52"]
+[ext_resource type="StyleBox" uid="uid://dmyejjjjj8yu1" path="res://UI/themes/UI_panels_theme.tres" id="2_dbofu"]
+[ext_resource type="StyleBox" uid="uid://dtrko3rv1va08" path="res://UI/themes/style_box_slider_grabber_a_a.tres" id="3_eecvf"]
+[ext_resource type="StyleBox" uid="uid://du2n2t38bhmxd" path="res://UI/themes/style_box_slider_grabber_a_b.tres" id="4_frhw5"]
 
 [node name="OptionsScreen" type="Control" unique_id=1282185404]
 layout_mode = 3
@@ -24,6 +27,7 @@ offset_right = 322.0
 offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_dbofu")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2129508226]
 layout_mode = 1
@@ -64,6 +68,8 @@ offset_left = -0.018997192
 offset_top = -11.5
 offset_right = 239.981
 offset_bottom = 10.5
+theme_override_styles/grabber_area = ExtResource("3_eecvf")
+theme_override_styles/grabber_area_highlight = ExtResource("4_frhw5")
 
 [node name="SFX" type="Label" parent="CenterContainer/Buttons" unique_id=414516925]
 layout_mode = 2
@@ -80,6 +86,8 @@ offset_left = -0.018997192
 offset_top = -11.5
 offset_right = 239.981
 offset_bottom = 10.5
+theme_override_styles/grabber_area = ExtResource("3_eecvf")
+theme_override_styles/grabber_area_highlight = ExtResource("4_frhw5")
 
 [node name="Shader" type="Label" parent="CenterContainer/Buttons" unique_id=1187034338]
 layout_mode = 2

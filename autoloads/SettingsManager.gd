@@ -13,10 +13,12 @@ var toon := true
 var music_volume := 0.8     # 0.0 to 1.0
 var sfx_volume := 0.8
 var brightness := 1.0
+# default: game is not beat yet
 var game_beaten := false
 
 # _ready
-# set the options accordingly per the config file
+# set the options accordingly per the config file; the toon shader toggle
+# the game's music and sfx volumes, and if the game has previously been completed
 func _ready() -> void:
 	cfg.load(PATH)
 	for key in ["toon", "music_volume", "sfx_volume", "brightness", "game_beaten"]:
