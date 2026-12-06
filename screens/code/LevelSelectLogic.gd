@@ -17,6 +17,8 @@ static var _thumbs := {}
 # _ready
 # handle the buttons
 func _ready() -> void:
+	Keycap.apply($Back)
+	
 	$Back.pressed.connect(ScreenManager.close)
 	for c in $Grid.get_children():
 		c.queue_free()

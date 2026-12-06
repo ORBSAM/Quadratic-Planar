@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://sn7i6y7hd1lf"]
 
 [ext_resource type="Script" uid="uid://sw53o7w1vlwr" path="res://UI/PlayerUILogic.gd" id="1_ibxxy"]
+[ext_resource type="Texture2D" uid="uid://hwgcijs3evwt" path="res://UI/icons/save.svg" id="2_3duyu"]
+[ext_resource type="Texture2D" uid="uid://dehpro0sacnry" path="res://UI/icons/pause.svg" id="3_iavge"]
+[ext_resource type="Texture2D" uid="uid://si3s03xtk3ij" path="res://UI/icons/rotate-ccw.svg" id="4_rvq3s"]
 
 [node name="PlayerGUI" type="Control" unique_id=1221063855]
 layout_mode = 3
@@ -39,17 +42,20 @@ alignment = 2
 [node name="Save" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=399306945]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
-text = "S"
+icon = ExtResource("2_3duyu")
+icon_alignment = 1
 
 [node name="Pause" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1263591883]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
-text = "P"
+text = "
+"
+icon = ExtResource("3_iavge")
 
 [node name="Reload" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1692873730]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
-text = "R"
+icon = ExtResource("4_rvq3s")
 
 [node name="CounterPanel" type="Panel" parent="CanvasLayer" unique_id=905047113]
 anchors_preset = 1

@@ -21,6 +21,8 @@ func _ready() -> void:
 		s.min_value = 0.0
 		s.max_value = 1.0
 		s.step = 0.01
+		
+	Keycap.apply(Back)
 
 	# show current values before connecting, so setting them doesn't trigger saves
 	MusicSlider.value = SettingsManager.music_volume

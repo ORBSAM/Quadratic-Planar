@@ -5,14 +5,19 @@ extends Control
 # Handles the Player UI. Player can pause, save, or reload all from the current screen.
 # =========
 
+@onready var pauseButton : Button = $CanvasLayer/HBoxContainer/Pause
+@onready var saveButton : Button = $CanvasLayer/HBoxContainer/Save
+@onready var reloadButton : Button = $CanvasLayer/HBoxContainer/Reload
+
 # _ready
 # set up the primary buttons
 func _ready() -> void:
-	for b: Button in [$CanvasLayer/HBoxContainer/Pause, $CanvasLayer/HBoxContainer/Save, $CanvasLayer/HBoxContainer/Reload]:
+	for b: Button in [pauseButton, saveButton, reloadButton]:
 		b.focus_mode = Control.FOCUS_NONE   # see note below
-	$CanvasLayer/HBoxContainer/Pause.pressed.connect(GameManager.pause)
-	$CanvasLayer/HBoxContainer/Save.pressed.connect(GameManager.save_current)
-	$CanvasLayer/HBoxContainer/Reload.pressed.connect(GameManager.request_reload)
+		Keycap.apply(b)
+	pauseButton.pressed.connect(GameManager.pause)
+	saveButton.pressed.connect(GameManager.save_current)
+	reloadButton.pressed.connect(GameManager.request_reload)
 	LevelManager.level_changed.connect(_on_level_changed)
 
 # _on_level_changed

@@ -28,6 +28,10 @@ const CREDITS := [
 	["name", "Freesound Gamestudio Material, Level Complete (Pixabay / license)"],
 	["name", "brvhrtz, phantom-signal-reverse (Pixabay / license)"],
 	["space", ""],
+	["heading", "Visuals"],
+	["subheading", "Icons"],
+	["name", "Lucide (ISC)"],
+	["space", ""],
 	["heading", "Made With"],
 	["name", "Godot Engine"],
 	["space", ""],
@@ -38,8 +42,9 @@ const CREDITS := [
 const STYLES := {
 	"title":   {"size": 44, "gap": 10},
 	"heading": {"size": 26, "gap": 4},
+	"subheading": {"size": 20, "gap": 3},
 	"name":    {"size": 15, "gap": 2},
-	"text":    {"size": 10, "gap": 2},
+	"text":    {"size": 10, "gap": 2}
 }
 
 var _running := false
@@ -48,6 +53,8 @@ var _finished := false
 # _ready
 # prepare the scene for the credits
 func _ready() -> void:
+	Keycap.apply($Back)
+	
 	$Back.pressed.connect(ScreenManager.close)
 	_build()
 	# wait a frame so the frame's height can be calculated

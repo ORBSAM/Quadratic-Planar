@@ -13,6 +13,8 @@ extends Control
 # _ready
 # get all the saves and make a slot for each of them
 func _ready() -> void:
+	Keycap.apply(back)
+	
 	back.pressed.connect(ScreenManager.close)
 	for c in gridSaves.get_children():
 		c.queue_free()
