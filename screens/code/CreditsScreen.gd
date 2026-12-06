@@ -68,6 +68,11 @@ func _build() -> void:
 			gap.custom_minimum_size.y = 56
 			content.add_child(gap)
 			continue
+			
+		if style == "row":
+			content.add_child(_credit_row(entry[1], entry[2], STYLES[style].size))
+			continue
+			
 		var l := Label.new()
 		l.text = entry[1]
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -98,3 +103,33 @@ func _process(delta: float) -> void:
 		_running = false
 		await get_tree().create_timer(end_pause).timeout
 		ScreenManager.close()
+
+# _credit_row
+# create a row for the credits
+func _credit_row(role: String, who: String, font_size: int) -> Control:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 8)
+
+	var r := Label.new()
+	r.text = role
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_theme_font_size_override("font_size", font_size)
+	row.add_child(r)
+
+	var dots := Label.new()
+	dots.text = ".".repeat(200)
+	dots.clip_text = true
+	dots.autowrap_mode = TextServer.AUTOWRAP_OFF
+	dots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dots.modulate = Color(1, 1, 1, 0.35)
+	dots.add_theme_font_size_override("font_size", font_size)
+	row.add_child(dots)
+
+	var n := Label.new()
+	n.text = who
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	n.add_theme_font_size_override("font_size", font_size)
+	row.add_child(n)
+	return row

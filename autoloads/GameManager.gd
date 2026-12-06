@@ -97,8 +97,7 @@ func complete_level() -> void:
 
 	var last := LevelManager.is_last_built()
 	if last:
-		if not LevelManager.POC_END:
-			SettingsManager.set_value("game_beaten", true)   # unlocks level select
+		SettingsManager.set_value("game_beaten", true)   # unlocks level select
 		quit_to_menu()
 	else:
 		await LevelManager.next_level()

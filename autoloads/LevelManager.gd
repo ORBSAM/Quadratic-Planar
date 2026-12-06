@@ -19,7 +19,11 @@ const LEVELS: Array[String] = [
 	"res://world/levels/Level_03.tscn",
 	"res://world/levels/Level_04.tscn",
 	# "res://world/levels/Level_05.tscn",
-	# "res://world/levels/Level_06.tscn"
+	# "res://world/levels/Level_06.tscn",
+	# "res://world/levels/Level_07.tscn",
+	# "res://world/levels/Level_08.tscn",
+	# "res://world/levels/Level_09.tscn"
+	# "res://world/levels/Level_10.tscn"
 ]
 
 var pending_state := {}
@@ -29,7 +33,7 @@ var current: Node
 var holder: Node
 			  
 # planned count, for the 06 / 09 counter
-const TOTAL_LEVELS := 12    
+const TOTAL_LEVELS := 10    
 
 # register_holder
 # 

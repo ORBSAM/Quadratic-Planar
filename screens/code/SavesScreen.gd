@@ -8,6 +8,7 @@ extends Control
 
 @onready var back: Button = $Back
 @onready var gridSaves: GridContainer = $Grid
+@onready var textColor: Color = $Grid/SaveIcon/Information.get_theme_color("font_color")
 
 # _ready
 # get all the saves and make a slot for each of them
@@ -50,10 +51,12 @@ func _make_slot(i: int) -> Control:
 	var title := Label.new()
 	title.text = "Save %02d" % (i + 1)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", textColor)
 	box.add_child(title)
 
 	var stamp := Label.new()
 	stamp.text = "—" if d.is_empty() else Time.get_datetime_string_from_unix_time(int(d.timestamp), true)
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stamp.add_theme_color_override("font_color", textColor)
 	box.add_child(stamp)
 	return box

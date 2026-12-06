@@ -55,6 +55,8 @@ func _ready() -> void:
 		m.volume_db = -80.0
 		add_child(m)
 	_music_active = _music_a
+	
+	SettingsManager.apply()
 
 # _process
 # debug: checks to make sure that the audio isn't too loud; goes beyond 0dB

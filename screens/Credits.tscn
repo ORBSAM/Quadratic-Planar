@@ -1,7 +1,19 @@
 [gd_scene format=3 uid="uid://cmql1k0itbmwh"]
 
 [ext_resource type="Script" uid="uid://ch5e7l45f5bpt" path="res://screens/code/CreditsScreen.gd" id="1_8ga8i"]
-[ext_resource type="StyleBox" uid="uid://dmyejjjjj8yu1" path="res://UI/themes/UI_panels_theme.tres" id="2_52jsi"]
+[ext_resource type="Shader" uid="uid://bic3j3ifekxgh" path="res://screens/shaders/PanelShaderGUI.gdshader" id="2_52jsi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_00fmk"]
+shader = ExtResource("2_52jsi")
+shader_parameter/line = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/cell = 28.0
+shader_parameter/minor_alpha = 0.14
+shader_parameter/major_alpha = 0.28
+
+[sub_resource type="FontVariation" id="FontVariation_52jsi"]
+variation_embolden = 0.52
+spacing_glyph = 2
+spacing_space = 4
 
 [node name="CreditsScreen" type="Control" unique_id=944153012]
 layout_mode = 3
@@ -14,17 +26,14 @@ mouse_filter = 2
 script = ExtResource("1_8ga8i")
 
 [node name="Panel" type="Panel" parent="." unique_id=1006271067]
+material = SubResource("ShaderMaterial_00fmk")
 layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -438.0
-offset_right = 434.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = ExtResource("2_52jsi")
 
 [node name="Clip" type="Control" parent="." unique_id=1100535057]
 clip_contents = true
@@ -57,3 +66,12 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "SKIP
 "
+
+[node name="CornerLabel" type="Label" parent="." unique_id=2017806235]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 618.0
+offset_right = 204.0
+offset_bottom = 641.0
+theme_override_fonts/font = SubResource("FontVariation_52jsi")
+text = "SHEET 03 · CREDITS"

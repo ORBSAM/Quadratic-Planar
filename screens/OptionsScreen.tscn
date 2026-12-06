@@ -1,9 +1,21 @@
 [gd_scene format=3 uid="uid://b1gj76nxmp4me"]
 
 [ext_resource type="Script" uid="uid://bjo2ljt7ohd5v" path="res://screens/code/OptionsScreen.gd" id="1_v8e52"]
-[ext_resource type="StyleBox" uid="uid://dmyejjjjj8yu1" path="res://UI/themes/UI_panels_theme.tres" id="2_dbofu"]
+[ext_resource type="Shader" uid="uid://bic3j3ifekxgh" path="res://screens/shaders/PanelShaderGUI.gdshader" id="2_0oeeg"]
 [ext_resource type="StyleBox" uid="uid://dtrko3rv1va08" path="res://UI/themes/style_box_slider_grabber_a_a.tres" id="3_eecvf"]
 [ext_resource type="StyleBox" uid="uid://du2n2t38bhmxd" path="res://UI/themes/style_box_slider_grabber_a_b.tres" id="4_frhw5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0sxmc"]
+shader = ExtResource("2_0oeeg")
+shader_parameter/line = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/cell = 28.0
+shader_parameter/minor_alpha = 0.14
+shader_parameter/major_alpha = 0.28
+
+[sub_resource type="FontVariation" id="FontVariation_frhw5"]
+variation_embolden = 0.52
+spacing_glyph = 2
+spacing_space = 4
 
 [node name="OptionsScreen" type="Control" unique_id=1282185404]
 layout_mode = 3
@@ -14,7 +26,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v8e52")
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=1926676607]
+[node name="Card" type="PanelContainer" parent="." unique_id=1926676607]
+material = SubResource("ShaderMaterial_0sxmc")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -27,7 +40,6 @@ offset_right = 322.0
 offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_dbofu")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2129508226]
 layout_mode = 1
@@ -49,13 +61,16 @@ alignment = 1
 
 [node name="Title" type="Label" parent="CenterContainer/Buttons" unique_id=1006392575]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "OPTIONS"
 horizontal_alignment = 1
+vertical_alignment = 1
 uppercase = true
 
 [node name="Audio" type="Label" parent="CenterContainer/Buttons" unique_id=1668695481]
 layout_mode = 2
 text = "AUDIO"
+uppercase = true
 
 [node name="AudioSlider" type="HSlider" parent="CenterContainer/Buttons/Audio" unique_id=163671018]
 layout_mode = 1
@@ -64,9 +79,9 @@ anchor_left = 1.041
 anchor_top = 0.5
 anchor_right = 1.041
 anchor_bottom = 0.5
-offset_left = -0.018997192
+offset_left = 13.489975
 offset_top = -11.5
-offset_right = 239.981
+offset_right = 239.98099
 offset_bottom = 10.5
 theme_override_styles/grabber_area = ExtResource("3_eecvf")
 theme_override_styles/grabber_area_highlight = ExtResource("4_frhw5")
@@ -75,16 +90,16 @@ theme_override_styles/grabber_area_highlight = ExtResource("4_frhw5")
 layout_mode = 2
 text = "SFX"
 
-[node name="SFXSlider" type="HSlider" parent="CenterContainer/Buttons/SFX" unique_id=85824518]
+[node name="SFXSlider" type="HSlider" parent="CenterContainer/Buttons/SFX" unique_id=628849098]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.041
 anchor_top = 0.5
 anchor_right = 1.041
 anchor_bottom = 0.5
-offset_left = -0.018997192
+offset_left = 13.489975
 offset_top = -11.5
-offset_right = 239.981
+offset_right = 239.98099
 offset_bottom = 10.5
 theme_override_styles/grabber_area = ExtResource("3_eecvf")
 theme_override_styles/grabber_area_highlight = ExtResource("4_frhw5")
@@ -109,3 +124,28 @@ offset_bottom = 16.5
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "BACK"
+
+[node name="Separator" type="HSeparator" parent="." unique_id=1078349664]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37500003
+anchor_top = 0.34600002
+anchor_right = 0.63600004
+anchor_bottom = 0.35300002
+offset_left = -3.0517578e-05
+offset_top = -0.20800781
+offset_right = 0.3279419
+offset_bottom = 0.2559967
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="CornerLabel" type="Label" parent="." unique_id=184084674]
+layout_mode = 0
+offset_left = 696.0
+offset_top = 542.0
+offset_right = 892.0
+offset_bottom = 565.0
+theme_override_fonts/font = SubResource("FontVariation_frhw5")
+text = "SHEET 02 · OPTIONS"

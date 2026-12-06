@@ -6,6 +6,9 @@ extends Control
 # the player instead enters that level at the start; no cell states to load.
 # ==========
 
+@onready var textColor: Color = $Grid/SaveIcon/Information.get_theme_color("font_color")
+
+
 const THUMB_SIZE := Vector2i(384, 216)
 
 # path -> Texture2D. Static, so thumbnails render once per run, not once per visit.
@@ -55,6 +58,8 @@ func _make_slot(i: int) -> Dictionary:
 	var title := Label.new()
 	title.text = "Tutorial" if i == 0 else "Level %02d" % i
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", textColor)
+
 	box.add_child(title)
 	return {"box": box, "btn": btn}
 
