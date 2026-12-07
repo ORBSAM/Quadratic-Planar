@@ -11,8 +11,17 @@ extends Node3D
 @export var on_time := 2.0
 @export var off_time := 1.0     # 0 = always on
 
+# overridden by the charge sound's length if it exists
+@export var charge_time := 0.5
 @export var start_offset := 0.0
 var _clock := 0.0
+
+@export var loop_db := -4.0
+var _loop: AudioStreamPlayer
+var _loop_mix := 0.0
+var _was_active := false
+var _charging := false
+var _primed := false
 
 @export var realm := false
 
@@ -37,9 +46,60 @@ func _ready() -> void:
 	if not level.is_node_ready():
 		await level.ready
 	beam.mesh = beam.mesh.duplicate()
+	
+	# generate the laser sfx here
+	var charge_len := AudioManager.sfx_length(&"laser_charge")
+	if charge_len > 0.0:
+		charge_time = charge_len
+	_loop = AudioStreamPlayer.new()
+	_loop.bus = &"SFX"
+	_loop.stream = AudioManager.loop_stream(&"laser_loop")
+	add_child(_loop)
+	
 	_build_fx()
 	level.realm_changed.connect(_on_realm_changed)
 	_on_realm_changed(level.in_realm)
+
+# _sfx
+# play the sfx associated with the laser
+func _sfx(sound: StringName, db := 0.0) -> void:
+	AudioManager.play_at(sound, global_position, db)
+
+# _tick_timing
+func _tick_timing(delta: float) -> void:
+	var charging := false
+	if off_time > 0.0:
+		_clock += delta
+		var period := on_time + off_time
+		var phase := fmod(_clock + start_offset, period)
+		active = phase < on_time
+		charging = not active and phase >= period - minf(charge_time, off_time)
+	else:
+		active = true                     # always-on lasers only get the loop
+
+	if _primed and off_time > 0.0:
+		if charging and not _charging:
+			_sfx(&"laser_charge")
+		if active and not _was_active:
+			_sfx(&"laser_fire")
+	_charging = charging
+	_was_active = active
+	_primed = true
+
+# _update_loop
+func _update_loop(delta: float) -> void:
+	if _loop == null or _loop.stream == null:
+		return
+	var want := 1.0 if (active and visible) else 0.0
+	_loop_mix = move_toward(_loop_mix, want, delta / 0.15)    # 0.15 s fade in/out
+	if _loop_mix <= 0.0:
+		if _loop.playing:
+			_loop.stop()
+		return
+	if not _loop.playing:
+		_loop.play()
+	_loop.volume_db = AudioManager.gain_db_at(global_position) \
+		+ AudioManager.SFX_TRIM_DB + loop_db + linear_to_db(_loop_mix)
 
 # configure
 # 
@@ -51,6 +111,8 @@ func configure(s: Dictionary) -> void:
 # if the 
 func _on_realm_changed(_r: bool) -> void:
 	visible = (realm == level.in_realm)
+	# doesn't trigger any stray fire sounds
+	_primed = false
 	if visible:
 		_recompute()    # floor_map has swapped, so it sees the right tiles
 
@@ -127,7 +189,7 @@ func _build_fx() -> void:
 		Vector2(0.2, 0.6), 0.22, Color(1.6, 0.2, 0.25), false)
 
 # _recompute
-
+# 
 func _recompute() -> void:
 	var dir := _beam_dir()
 	var cell := level.cube_cell(global_position)
@@ -159,8 +221,12 @@ func _set_length(length: float) -> void:
 # _physics_Process
 # harm the player and handle the timer/clock of the timed lazers.
 func _physics_process(delta: float) -> void:
+	 # before the visible check, so it can fade out
+	_update_loop(delta)
 	if not visible or level == null:
 		return
+	_tick_timing(delta)
+	beam.visible = active
 	var length := full_length
 	var player := get_tree().get_first_node_in_group("Player") as Node3D
 	
@@ -182,4 +248,5 @@ func _physics_process(delta: float) -> void:
 	
 	if _impact and _impact.emitting != active:
 		_impact.emitting = active
-		_muzzle.emitting = active
+		# muzzle glows during charge too
+		_muzzle.emitting = active or _charging

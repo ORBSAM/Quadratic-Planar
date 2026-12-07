@@ -12,6 +12,10 @@ extends Node3D
 @export var warn_time := 0.4        # spikes twitch up a little before they fire
 @export var raise := 0.5            # how far the spikes sink into the tile
 @export var realm := false
+
+var _was_warning := false
+var _primed := false
+
 @onready var spikes: Node3D = $Spike
 
 var level: Level
@@ -40,10 +44,19 @@ func _ready() -> void:
 	if level == null:
 		return
 	if not level.is_node_ready():
+		var rise_len := AudioManager.sfx_length(&"spike_rise")
+		if rise_len > 0.0:
+			warn_time = rise_len
+		warn_time = minf(warn_time, down_time * 0.8)    # keep the telegraph inside the down phase
 		await level.ready
 	
 	level.realm_changed.connect(func(_r: bool) -> void: visible = (realm == level.in_realm))
 	visible = (realm == level.in_realm)
+
+# _sfx
+# play the sfx associated with the spike
+func _sfx(sound: StringName, db := 0.0) -> void:
+	AudioManager.play_at(sound, global_position, db)
 
 # kills
 # check if it can kill
@@ -59,14 +72,28 @@ func _physics_process(delta: float) -> void:
 	
 	var phase := fmod(_clock + start_offset, up_time + down_time)
 	var was := extended
-	
+
+	# determine current states
 	extended = phase >= down_time
-	var target := 1.0 if extended else (0.2 if phase >= down_time - warn_time else 0.0)
+	var is_warning = phase >= down_time - warn_time and phase < down_time
+	
+	# play the spike rising sound
+	if is_warning and not _was_warning:
+		_sfx(&"spike_rise")
+	_was_warning = is_warning
+	
+	var target := 1.0 if extended else (0.2 if is_warning else 0.0)
 	_h = move_toward(_h, target, delta * 14.0)
 	spikes.position.y = lerpf(_rest_y - raise, _rest_y, _h)
 	
+	# play the fully popped out sound
 	if extended and not was:
+		_sfx(&"spike_out")
 		_check_player()
+	
+	# play the retracting sound
+	if not extended and was:
+		_sfx(&"spike_retract")
 
 # _check_player
 # make sure that the player can be killed.

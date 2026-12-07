@@ -6,3 +6,11 @@ freesound_community-circuit-breaker-3-dp-107144 - gravity flip
 freesound_community-crumple-03-40747 - die
 freesound_gamestudio-material-level-complete-394521 - level complete
 brvhrtz-phantom-signal-reverse-brvhrtz-534703 - portal/realm change
+420362__bolkmar__sfx-laser-beam-v1 - laser loop
+If it is CC BY or SA use the following template to refer:
+"Tittle here" - https://freesound.org/people/bolkmar/sounds/420362/ by bolkmarkind * check license on description *)
+freesound_community-sci-fi-charge-up-37395.mp3 - laser charge up
+freesound_community-rolled-paperslapping-10-90805 - spike down
+freesound_community-laser-shoot-38126.mp3 - laser fire
+oxidvideos-paper-slide-short-478835 - spike half-way
+creatorshome-tear-a-paper-328149 - spike up

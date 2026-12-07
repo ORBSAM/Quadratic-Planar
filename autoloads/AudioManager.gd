@@ -4,6 +4,7 @@ extends Node
 const SFX_DIR := "res://audio/sfx/"
 const MUSIC_DIR := "res://audio/music/"
 const POOL_SIZE := 12
+const HEAR_RADIUS := 12.0
 const EXTENSIONS := ["ogg", "mp3", "wav"]
 
 const MUSIC_TRIM_DB := -6.0
@@ -117,6 +118,21 @@ func play(sound: StringName, volume_db := 0.0, pitch_var := 0.01, min_gap := 0.0
 	p.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
 	p.play()
 
+
+# sfx_length
+# set the sfx length
+func sfx_length(sound: StringName) -> float:
+	var s := _get_stream(sound, _sfx)
+	return s.get_length() if s else 0.0
+
+# loop_stream
+# loop the selected SFX
+func loop_stream(sound: StringName) -> AudioStream:
+	var s := _get_stream(sound, _sfx)
+	if s:
+		_set_loop(s)
+	return s
+
 # --- Music -------------------------------------------------------------
 
 # play_music
@@ -156,6 +172,24 @@ func stop_music(fade := 1.0) -> void:
 	_music_tween.tween_callback(_music_active.stop)
 
 # --- Internals ---------------------------------------------------------
+
+# gain_db_at	
+# volume offset for a sound at a world position; -80 = inaudible
+func gain_db_at(pos: Vector3, radius := HEAR_RADIUS) -> float:
+	var p := get_tree().get_first_node_in_group("Player") as Node3D
+	if p == null:
+		return -80.0          # menu showcase and level-select thumbnails stay silent
+	var d := p.global_position.distance_to(pos)
+	if d >= radius:
+		return -80.0
+	return linear_to_db(pow(1.0 - d / radius, 1.5))
+
+# play_at
+func play_at(sound: StringName, pos: Vector3, volume_db := 0.0, radius := HEAR_RADIUS) -> void:
+	var g := gain_db_at(pos, radius)
+	if g <= -60.0:
+		return
+	play(sound, volume_db + g, 0.03, 0.0)
 
 # _get_stream
 # get the audio
