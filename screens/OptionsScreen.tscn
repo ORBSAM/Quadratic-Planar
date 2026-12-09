@@ -1,16 +1,9 @@
 [gd_scene format=3 uid="uid://b1gj76nxmp4me"]
 
 [ext_resource type="Script" uid="uid://bjo2ljt7ohd5v" path="res://screens/code/OptionsScreen.gd" id="1_v8e52"]
-[ext_resource type="Shader" uid="uid://bic3j3ifekxgh" path="res://screens/shaders/PanelShaderGUI.gdshader" id="2_0oeeg"]
+[ext_resource type="Material" uid="uid://konrb68mq5yx" path="res://UI/shaders/blueprint_texture.tres" id="2_0oeeg"]
 [ext_resource type="StyleBox" uid="uid://dtrko3rv1va08" path="res://UI/themes/style_box_slider_grabber_a_a.tres" id="3_eecvf"]
 [ext_resource type="StyleBox" uid="uid://du2n2t38bhmxd" path="res://UI/themes/style_box_slider_grabber_a_b.tres" id="4_frhw5"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0sxmc"]
-shader = ExtResource("2_0oeeg")
-shader_parameter/line = Color(0.35, 0.55, 0.8, 1)
-shader_parameter/cell = 28.0
-shader_parameter/minor_alpha = 0.14
-shader_parameter/major_alpha = 0.28
 
 [sub_resource type="FontVariation" id="FontVariation_frhw5"]
 variation_embolden = 0.52
@@ -27,7 +20,7 @@ grow_vertical = 2
 script = ExtResource("1_v8e52")
 
 [node name="Card" type="PanelContainer" parent="." unique_id=1926676607]
-material = SubResource("ShaderMaterial_0sxmc")
+material = ExtResource("2_0oeeg")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,8 +29,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -322.0
 offset_top = -260.0
-offset_right = 322.0
-offset_bottom = 250.0
+offset_right = 318.0
+offset_bottom = 240.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -56,7 +49,7 @@ grow_vertical = 2
 
 [node name="Buttons" type="VBoxContainer" parent="CenterContainer" unique_id=801995634]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Title" type="Label" parent="CenterContainer/Buttons" unique_id=1006392575]

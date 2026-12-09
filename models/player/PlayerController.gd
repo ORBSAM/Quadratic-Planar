@@ -48,6 +48,7 @@ func _physics_process(_delta: float) -> void:
 func _move(dir: Vector3) -> void:
 	is_busy = true
 	var sliding := false
+	GameManager.report_move()
 	for step in MAX_STEPS:
 		var next := level.cube_cell(global_position) + Vector3i(dir)
 		if level.blocks(next):
@@ -164,6 +165,9 @@ func _fall_out() -> void:
 	tw.tween_property(self, "global_position:y", global_position.y + grav.y * 10.0, 0.6)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
+	
+	GameManager.report_reset()
+	
 	GameManager.restart()
 
 # _snap_to_grid
@@ -198,6 +202,7 @@ func _die() -> void:
 	AudioManager.play(&"die")
 	await get_tree().create_timer(0.1).timeout
 	
+	GameManager.report_reset()
 	
 	GameManager.restart()
 

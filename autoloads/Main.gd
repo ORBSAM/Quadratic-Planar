@@ -18,7 +18,7 @@ func _ready() -> void:
 # show_menu
 # show the main menu
 func show_menu() -> void:
-	AudioManager.play_music(&"menu")
+	# AudioManager.play_music(&"menu")
 	GameManager.enter_menu()
 	$PlayerGUI/CanvasLayer.visible = false
 	menu = menu_scene.instantiate()

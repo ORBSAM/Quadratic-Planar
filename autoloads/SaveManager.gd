@@ -55,7 +55,7 @@ func save_game(player: Node3D, level: Level) -> void:
 		"basis": var_to_str(player.global_basis.orthonormalized()),
 		"grav": var_to_str(player.grav),
 		"in_realm": level.in_realm,
-		"popped_bubbles": [],   # fill in later
+		"stats": GameManager.get_stats(),   # fill in later
 	}
 	var f := FileAccess.open(_path(i), FileAccess.WRITE)
 	if f == null:

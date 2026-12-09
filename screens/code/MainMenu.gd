@@ -90,9 +90,12 @@ func _open(scene: PackedScene) -> void:
 	$UI/Buttons.hide()
 
 # _start
-# start the button tweening
+# start a brand new game
 func _start() -> void:
 	var tw := create_tween()
 	tw.tween_property(curtain, "color:a", 1.0, 0.4)
+	
 	await tw.finished
+	GameManager.reset_run_stats()
 	start_requested.emit()
+	

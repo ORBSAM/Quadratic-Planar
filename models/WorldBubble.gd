@@ -9,6 +9,7 @@ extends Area3D
 @export var bob_height := 0.15
 @onready var _base_y := position.y
 var _t := randf() * TAU
+var _popped := false
 
 # _ready
 # add the bubbles to the bubbles group
@@ -31,6 +32,11 @@ func _on_body(body: Node3D) -> void:
 # pop
 # when bubble popped, play sound, play tween, and then remove it from the queue
 func pop() -> void:
+	if _popped:
+		return
+	_popped = true
+	GameManager.report_bubble()
+	
 	set_deferred("monitoring", false)
 	
 	AudioManager.play(&"bubble_pop")

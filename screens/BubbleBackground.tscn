@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bxr5m64fksh6j" path="res://screens/code/MenuBubble.gd" id="2_3vncr"]
 
 [node name="Control" type="Control" unique_id=973232489]
+layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_8v6s4")
 pop_on_hover = true

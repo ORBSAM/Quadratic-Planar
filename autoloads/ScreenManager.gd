@@ -21,9 +21,13 @@ var _curtain := ColorRect.new()
 var _stack: Array[Dictionary] = []
 var _busy := false
 
+# context
+# where is the screen in the stack?
 var context: StringName:
 	get: return _stack.back().context if not _stack.is_empty() else &""
 
+# _ready
+# set up the screens
 func _ready() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS   # works while the game is paused
@@ -34,14 +38,20 @@ func _ready() -> void:
 	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_curtain)
 
+# fade_to
+# set up fade
 func fade_to(alpha: float, time: float) -> void:
 	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(_curtain, "modulate:a", alpha, time)
 	await tw.finished
 
+# is_open
+# if it's open, that means the stack's not empty
 func is_open() -> bool:
 	return not _stack.is_empty()
 
+# open
+# open a screen
 func open(scene: PackedScene, ctx: StringName = &"menu", bubbles_interactive := false) -> void:
 	if scene == null:
 		push_error("ScreenManager.open: scene is null")
@@ -81,6 +91,8 @@ func open(scene: PackedScene, ctx: StringName = &"menu", bubbles_interactive := 
 	if below and is_instance_valid(below.shell):
 		below.shell.visible = false
 
+# close
+# close a screen
 func close() -> void:
 	if _stack.is_empty():
 		return
@@ -96,12 +108,15 @@ func close() -> void:
 	await tw.finished
 	shell.queue_free()
 
+# close_all
+# close all screens
 func close_all() -> void:
 	for e in _stack:
 		e.shell.queue_free()
 	_stack.clear()
 	emptied.emit()
 
+# _dump
 func _dump(n: Node, depth: int) -> void:
 	var line := "  ".repeat(depth) + n.name + " (" + n.get_class() + ")"
 	if n is Control:
@@ -111,6 +126,7 @@ func _dump(n: Node, depth: int) -> void:
 	for c in n.get_children():
 		_dump(c, depth + 1)
 
+# _unhandled_input
 func _unhandled_input(event: InputEvent) -> void:
 	if is_open() and event.is_action_pressed("ui_cancel"):
 		close()

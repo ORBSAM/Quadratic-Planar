@@ -9,14 +9,33 @@ extends Node
 signal state_changed(new_state: State)
 enum State { MENU, PLAYING, DEAD, COMPLETE, PAUSED }
 
+signal bubbles_changed(total: int)
+
+
 var state := State.PLAYING
-const PAUSE_SCREEN := preload("res://screens/PauseScreen.tscn")   # adjust path
+const PAUSE_SCREEN := preload("res://screens/PauseScreen.tscn")
+const WIN_SCREEN := preload("res://screens/GameWin.tscn")
+
+
+# stats to track
+var run_time := 0.0
+var resets := 0
+var moves := 0
+var _run_done := false
+var bubbles := 0            # banked: popped in levels you finished
+var _pending_bubbles := 0   # popped in the current attempt
 
 # _ready
 # make sure that everything's ready, and connect the game to the screen manager
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	ScreenManager.emptied.connect(_on_screens_emptied)   # still receive input while paused
+
+# _process
+# handle the ticking run time of the state
+func _process(delta: float) -> void:
+	if state == State.PLAYING:
+		run_time += delta
 
 # _unhandled_input
 # make sure that the screen manager handles the escape button when the game's paused
@@ -35,6 +54,8 @@ func restart() -> void:
 		return
 	get_tree().paused = false
 	_set_state(State.PLAYING)
+	# reset pending bubbles
+	_pending_bubbles = 0
 	LevelManager.reload_level()
 
 # request_reload
@@ -64,12 +85,16 @@ func _on_screens_emptied() -> void:
 	# unconditional, so it can never stay stuck
 	get_tree().paused = false
 	AudioManager.set_muffled(false)
+	if state == State.COMPLETE and _run_done:
+		quit_to_menu()
+		return
 	if state == State.PAUSED:
 		_set_state(State.PLAYING)
 
 # quit_to_menu
 # unpause the game, and go to the main menu
 func quit_to_menu() -> void:
+	_run_done = false 
 	ScreenManager.close_all()       # unpauses via emptied
 	LevelManager.unload_level()
 	get_tree().current_scene.show_menu()
@@ -78,11 +103,13 @@ func quit_to_menu() -> void:
 # set the game's state to "menu"
 func enter_menu() -> void:
 	_set_state(State.MENU)
+	AudioManager.play_music(&"menu")
 
 # start_game
 # either resume or start a level; set the state to "playing"
 func start_game() -> void:
 	_set_state(State.PLAYING)
+	AudioManager.play_music(&"level")
 
 # complete_level
 # if the game's in the "playing" state, the level can be "completed"
@@ -90,32 +117,46 @@ func start_game() -> void:
 func complete_level() -> void:
 	if state != State.PLAYING:
 		return
+	
 	_set_state(State.COMPLETE)
 	AudioManager.play(&"complete")
-	await get_tree().create_timer(0.3).timeout    # let the cube slide into the door
+	await get_tree().create_timer(0.3).timeout
 	await ScreenManager.fade_to(1.0, 0.45)
+	
+	# add currently popped bubbles to the total bubbles
+	bubbles += _pending_bubbles
+	# reset the pending bubbles
+	_pending_bubbles = 0
 
-	var last := LevelManager.is_last_built()
-	if last:
-		SettingsManager.set_value("game_beaten", true)   # unlocks level select
-		quit_to_menu()
-	else:
-		await LevelManager.next_level()
+	if LevelManager.is_last_built():
+		SettingsManager.set_value("game_beaten", true)
+		_run_done = true
+		LevelManager.unload_level()
+		AudioManager.play_music(&"win", 0.5)
+		AudioManager.play(&"end_complete")
+		ScreenManager.open(WIN_SCREEN, &"menu")
+		await ScreenManager.fade_to(0.0, 0.45)
+		return                                 # stays COMPLETE until the player leaves
 
+	await LevelManager.next_level()
 	await ScreenManager.fade_to(0.0, 0.45)
-	if not last:
-		_set_state(State.PLAYING)
+	_set_state(State.PLAYING)
+
+# _emit_bubbles
+# what bubbles do the player have now?
+func _emit_bubbles() -> void:
+	bubbles_changed.emit(_pending_bubbles)
 
 # load_slot
 # load a save slot
 func load_slot(i: int) -> void:
-	ScreenManager.close_all()           # also unpauses
+	var d := SaveManager.read_slot(i)
+	ScreenManager.close_all()
 	var main := get_tree().current_scene
 	if state == State.MENU:
 		main.leave_menu()
-	# start the game
+	restore_stats(d.get("stats", {}))      # old saves: zeros
 	start_game()
-	# and load index i
 	SaveManager.load_game(i)
 
 # save_current
@@ -145,3 +186,41 @@ func play_level(i: int) -> void:
 	start_game()
 	AudioManager.play_music(&"level")
 	LevelManager.load_level(i)
+
+
+# report_reset
+# how many resets did the user do?
+func report_reset() -> void: resets += 1
+
+# report_move
+# how many moves did the user do?
+func report_move() -> void: moves += 1
+
+# report_bubble
+# how many bubbles were popped in this level?
+func report_bubble() -> void:
+	_pending_bubbles += 1
+	print("bubble reported, pending=", _pending_bubbles)
+	_emit_bubbles()
+
+# total_bubbles
+# total amount popped
+func total_bubbles() -> int:     # use this for any live display
+	return bubbles + _pending_bubbles
+
+func get_stats() -> Dictionary:
+	return {"run_time": run_time, "moves": moves, "resets": resets, "bubbles": bubbles}
+
+# restore_stats
+# restore the stats of a save
+func restore_stats(s: Dictionary) -> void:
+	run_time = float(s.get("run_time", 0.0))
+	moves = int(s.get("moves", 0))
+	resets = int(s.get("resets", 0))
+	bubbles = int(s.get("bubbles", 0))      # old saves: 0
+	_pending_bubbles = 0
+
+# reset_run_stats
+func reset_run_stats() -> void:
+	run_time = 0.0; resets = 0; moves = 0
+	bubbles = 0; _pending_bubbles = 0

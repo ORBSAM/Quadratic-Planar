@@ -11,16 +11,16 @@ signal game_finished
 
 # the list of the implemented levels.
 # PoC: 5 levels
-# final product: 9 levels + bonus levels
+# final product: 10 levels
 const LEVELS: Array[String] = [
 	"res://world/levels/Level_Tutorial.tscn",
 	"res://world/levels/Level_01.tscn",
 	"res://world/levels/Level_02.tscn",
 	"res://world/levels/Level_03.tscn",
 	"res://world/levels/Level_04.tscn",
-	# "res://world/levels/Level_05.tscn",
-	# "res://world/levels/Level_06.tscn",
-	# "res://world/levels/Level_07.tscn",
+	"res://world/levels/Level_05.tscn",
+	"res://world/levels/Level_06.tscn",
+	"res://world/levels/Level_07.tscn",
 	# "res://world/levels/Level_08.tscn",
 	# "res://world/levels/Level_09.tscn"
 	# "res://world/levels/Level_10.tscn"

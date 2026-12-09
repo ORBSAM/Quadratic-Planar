@@ -1,5 +1,13 @@
 [gd_scene format=3 uid="uid://v44acq8jv6sr"]
 
+[ext_resource type="Script" uid="uid://baoq8g1fqh6ck" path="res://screens/code/WinScreenLogic.gd" id="1_v3j56"]
+[ext_resource type="Material" uid="uid://konrb68mq5yx" path="res://UI/shaders/blueprint_texture.tres" id="2_t2f7p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gqgh6"]
+font_size = 30
+shadow_size = 5
+shadow_color = Color(0, 0, 4.884958, 0.11372549)
+
 [node name="GameWin" type="Control" unique_id=1932020698]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +15,51 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_v3j56")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=2131974556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center" unique_id=678775470]
+material = ExtResource("2_t2f7p")
+custom_minimum_size = Vector2(640, 500)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card" unique_id=273740270]
+custom_minimum_size = Vector2(260, 250)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Card/VBox" unique_id=142439694]
+layout_mode = 2
+text = "You... Won?"
+label_settings = SubResource("LabelSettings_gqgh6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="Center/Card/VBox" unique_id=1097307164]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Card/VBox" unique_id=180040770]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Credits" type="Button" parent="Center/Card/VBox/Buttons" unique_id=1996144367]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "CREDITS"
+
+[node name="MainMenu" type="Button" parent="Center/Card/VBox/Buttons" unique_id=64415549]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "MAIN MENU"

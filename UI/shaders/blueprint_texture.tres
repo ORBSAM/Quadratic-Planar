@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://konrb68mq5yx"]
+
+[ext_resource type="Shader" uid="uid://bic3j3ifekxgh" path="res://screens/shaders/PanelShaderGUI.gdshader" id="1_j5rr7"]
+
+[resource]
+shader = ExtResource("1_j5rr7")
+shader_parameter/line = Color(0.35, 0.55, 0.8, 1)
+shader_parameter/cell = 28.0
+shader_parameter/minor_alpha = 0.14
+shader_parameter/major_alpha = 0.28
