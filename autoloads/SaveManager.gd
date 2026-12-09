@@ -78,3 +78,15 @@ func load_game(i: int) -> void:
 		return
 	LevelManager.pending_state = d
 	LevelManager.load_level(int(d.level_index))
+
+# latest_slot
+# fetches the latest slot for the continue button
+func latest_slot() -> int:
+	var best := -1
+	var best_t := -INF
+	for i in SLOTS:
+		var d := read_slot(i)
+		if not d.is_empty() and float(d.timestamp) > best_t:
+			best_t = float(d.timestamp)
+			best = i
+	return best

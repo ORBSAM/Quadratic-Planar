@@ -33,7 +33,10 @@ var _look_target: Vector3
 # _refresh_buttons
 # refresh the buttons to see if the game has been beaten
 func _refresh_buttons() -> void:
+	# only if the game's beaten, then does the level select appear
 	$UI/Buttons/LevelSelect.visible = SettingsManager.game_beaten
+	# continue works if there's a save
+	$UI/Buttons/Continue.visible = SaveManager.latest_slot() != -1
 
 # _ready
 # start the main menu. especially the showcase camera.
@@ -51,6 +54,12 @@ func _ready() -> void:
 	# wire up the buttons
 	$UI/Buttons/NewGame.pressed.connect(_start)
 	$UI/Buttons/Quit.pressed.connect(get_tree().quit)
+	# hook up the continue button to make sure that there's slots available
+	$UI/Buttons/Continue.pressed.connect(func() -> void:
+		var i := SaveManager.latest_slot()
+		# if it exists, load slot. otherwise, do nothing
+		if i != -1:
+			GameManager.load_slot(i))
 	$UI/Buttons/Credits.pressed.connect(_open.bind(credits_scene))
 	$UI/Buttons/Saves.pressed.connect(_open.bind(saves_scene))
 	$UI/Buttons/Options.pressed.connect(_open.bind(settings_scene))

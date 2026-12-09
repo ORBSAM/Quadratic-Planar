@@ -9,8 +9,20 @@ extends Control
 @export var settings_scene: PackedScene
 @export var saves_scene: PackedScene
 
+@onready var resumeButton : Button = $VBoxContainer/Resume
+@onready var settingsButton : Button = $VBoxContainer/Settings
+@onready var savesButton : Button = $VBoxContainer/Saves
+@onready var mainMenuButton : Button = $VBoxContainer/MainMenu
+
 func _ready() -> void:
-	$VBoxContainer/Resume.pressed.connect(ScreenManager.close)
-	$VBoxContainer/Settings.pressed.connect(ScreenManager.open.bind(settings_scene, &"game"))
-	$VBoxContainer/Saves.pressed.connect(ScreenManager.open.bind(saves_scene, &"game"))
-	$VBoxContainer/MainMenu.pressed.connect(GameManager.quit_to_menu)
+	apply_style()
+	resumeButton.pressed.connect(ScreenManager.close)
+	settingsButton.pressed.connect(ScreenManager.open.bind(settings_scene, &"game"))
+	savesButton.pressed.connect(ScreenManager.open.bind(saves_scene, &"game"))
+	mainMenuButton.pressed.connect(GameManager.quit_to_menu)
+
+func apply_style() -> void:
+	Keycap.apply(resumeButton)
+	Keycap.apply(settingsButton)
+	Keycap.apply(savesButton)
+	Keycap.apply(mainMenuButton)
