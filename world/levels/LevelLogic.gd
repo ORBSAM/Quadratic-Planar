@@ -15,13 +15,14 @@ extends Node3D
 # the presets for the lazers
 const LASER_PRESETS := {
 	&"LazerBlock":       {"off_time": 0.0},
-	&"LazerBlockTimed":  {"on_time": 2.0, "off_time": 1.0},
-	&"LazerBlockTimedB": {"on_time": 2.0, "off_time": 1.0, "start_offset": 1.5},
+	&"LazerBlockTimed":  {"on_time": 2.0, "off_time": 3.0},
+	&"LazerBlockTimedB": {"on_time": 1.5, "off_time": 2.5, "start_offset": 1.5},
+
 }
 # and the the presets for the TIMED spikes; regular spikes are just generic blocks 
 const SPIKE_PRESETS := {
-	&"SpikeTimed":  {"up_time": 1.5, "down_time": 1.5},
-	&"SpikeTimedB": {"up_time": 1.5, "down_time": 1.5, "start_offset": 1.5},
+	&"SpikeTimed":  {"up_time": 2.5, "down_time": 3.5},
+	&"SpikeTimedB": {"up_time": 1.5, "down_time": 2.5, "start_offset": 1.5},
 }
 
 # idk why we have both but here we are

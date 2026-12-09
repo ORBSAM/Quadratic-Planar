@@ -11,6 +11,6 @@ If it is CC BY or SA use the following template to refer:
 "Tittle here" - https://freesound.org/people/bolkmar/sounds/420362/ by bolkmarkind * check license on description *)
 freesound_community-sci-fi-charge-up-37395.mp3 - laser charge up
 freesound_community-rolled-paperslapping-10-90805 - spike down
-freesound_community-laser-shoot-38126.mp3 - laser fire
+freesound_community-laser-bolt-89300 - laser fire
 oxidvideos-paper-slide-short-478835 - spike half-way
 creatorshome-tear-a-paper-328149 - spike up

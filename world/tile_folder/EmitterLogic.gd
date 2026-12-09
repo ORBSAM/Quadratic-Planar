@@ -50,7 +50,7 @@ func _ready() -> void:
 	# generate the laser sfx here
 	var charge_len := AudioManager.sfx_length(&"laser_charge")
 	if charge_len > 0.0:
-		charge_time = charge_len
+		charge_time = minf(charge_len, 0.5)
 	_loop = AudioStreamPlayer.new()
 	_loop.bus = &"SFX"
 	_loop.stream = AudioManager.loop_stream(&"laser_loop")
