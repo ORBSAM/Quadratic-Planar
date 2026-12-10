@@ -8,6 +8,11 @@ font_size = 30
 shadow_size = 5
 shadow_color = Color(0, 0, 4.884958, 0.11372549)
 
+[sub_resource type="FontVariation" id="FontVariation_t2f7p"]
+variation_embolden = 0.52
+spacing_glyph = 2
+spacing_space = 4
+
 [node name="GameWin" type="Control" unique_id=1932020698]
 layout_mode = 3
 anchors_preset = 15
@@ -63,3 +68,12 @@ text = "CREDITS"
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "MAIN MENU"
+
+[node name="CornerLabel" type="Label" parent="Center/Card" unique_id=155246521]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme_override_fonts/font = SubResource("FontVariation_t2f7p")
+text = "SHEET 02 · WIN"
+horizontal_alignment = 2
+vertical_alignment = 2

@@ -26,6 +26,8 @@ func show_menu() -> void:
 	menu.start_requested.connect(func() -> void:
 		leave_menu()
 		GameManager.start_game()
+		# reset all run stats	
+		GameManager.reset_run_stats() 
 		# stop all other sounds
 		AudioManager.stop_music()
 		# play level music

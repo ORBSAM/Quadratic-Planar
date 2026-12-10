@@ -224,3 +224,4 @@ func restore_stats(s: Dictionary) -> void:
 func reset_run_stats() -> void:
 	run_time = 0.0; resets = 0; moves = 0
 	bubbles = 0; _pending_bubbles = 0
+	_emit_bubbles()

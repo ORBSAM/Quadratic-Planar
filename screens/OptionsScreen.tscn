@@ -34,6 +34,16 @@ offset_bottom = 240.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="CornerLabel" type="Label" parent="Card" unique_id=184084674]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2, -2)
+theme_override_fonts/font = SubResource("FontVariation_frhw5")
+text = "SHEET 02 · OPTIONS"
+horizontal_alignment = 2
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2129508226]
 layout_mode = 1
 anchors_preset = -1
@@ -117,28 +127,3 @@ offset_bottom = 16.5
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "BACK"
-
-[node name="Separator" type="HSeparator" parent="." unique_id=1078349664]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.37500003
-anchor_top = 0.34600002
-anchor_right = 0.63600004
-anchor_bottom = 0.35300002
-offset_left = -3.0517578e-05
-offset_top = -0.20800781
-offset_right = 0.3279419
-offset_bottom = 0.2559967
-grow_horizontal = 2
-grow_vertical = 2
-offset_transform_enabled = true
-
-[node name="CornerLabel" type="Label" parent="." unique_id=184084674]
-layout_mode = 0
-offset_left = 696.0
-offset_top = 542.0
-offset_right = 892.0
-offset_bottom = 565.0
-theme_override_fonts/font = SubResource("FontVariation_frhw5")
-text = "SHEET 02 · OPTIONS"

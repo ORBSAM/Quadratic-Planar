@@ -11,9 +11,35 @@ config_version=5
 [application]
 
 config/name="Quadratic Planar"
+config/description="A minimal, isometric 2.5D puzzle game set on grid paper where a geometric cube alters gravity, momentum, and light to navigate shifting spatial hazards. Roll, slide, and invert your way through draft-paper environments by manipulating physics-altering floor tiles and dynamic light-shadow pathways."
 run/main_scene="uid://b1phla273eiuy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.9647059, 0.95686275, 0.9254902, 0.627451)
+boot_splash/show_image=false
+boot_splash/stretch_mode=4
+boot_splash/use_filter=false
+config/icon="uid://82uqurqbhayk"
+boot_splash/minimum_display_time=3
+boot_splash+/general/enabled=false
+boot_splash+/native_splash/disable_native_boot_splash_not_completely=false
+boot_splash+/timing/minimum_display_time_seconds=5.0
+boot_splash+/timing/fade_in_time=0.1
+boot_splash+/timing/fade_out_time=1.0
+boot_splash+/background/color=Color(0.9647059, 0.95686275, 0.9254902, 1)
+boot_splash+/background/animation=2
+boot_splash+/background/blur_amount=8.0
+boot_splash+/background/darken_amount=0.5
+boot_splash+/background/overlay_color=Color(0.9647059, 0.95686275, 0.9254902, 0.5254902)
+boot_splash+/logo/logo_type=1
+boot_splash+/logo/text="QUADRATIC PLANAR"
+boot_splash+/logo/size_percent=90.0
+boot_splash+/logo/animation=5
+boot_splash+/progress_bar/position=1
+boot_splash+/progress_bar/width_percent=10.0
+boot_splash+/progress_bar/color=Color(0.105882354, 0.22745098, 0.41960785, 0.8901961)
+boot_splash+/progress_bar/background_color=Color(0.5647059, 0.6313726, 0.7058824, 0.7764706)
+boot_splash+/sound/volume_db=-5.0
+boot_splash+/sound/fade_out_time=0.1
 
 [autoload]
 
@@ -23,11 +49,17 @@ LevelManager="*uid://dxe4536qjelba"
 SaveManager="*uid://bb50c552iundf"
 SettingsManager="*uid://cdrtltl8l3cci"
 ScreenManager="*uid://bsn10maekx6l7"
+BootSplashPlus="*uid://dlj8yf71k6iyy"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/boot_splash_plus/plugin.cfg")
 
 [global_group]
 

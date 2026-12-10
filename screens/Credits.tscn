@@ -68,10 +68,13 @@ text = "SKIP
 "
 
 [node name="CornerLabel" type="Label" parent="." unique_id=2017806235]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 618.0
-offset_right = 204.0
-offset_bottom = 641.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -23.0
+offset_right = 196.0
+grow_vertical = 0
 theme_override_fonts/font = SubResource("FontVariation_52jsi")
 text = "SHEET 03 · CREDITS"

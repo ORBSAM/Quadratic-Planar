@@ -65,8 +65,8 @@ func _make_slot(i: int) -> Control:
 		var idx := int(d.level_index)
 		var lvl := "Tutorial" if idx == 0 else "Level %02d" % idx
 		stamp.text = "%s · %d:%02d · %d bubbles · %d moves\n%s" % [lvl, t / 60, t % 60,
-			int(st.get("moves", 0)), int(st.get("bubbles", 0)),
-			Time.get_datetime_string_from_unix_time(int(d.timestamp), true)]
+		int(st.get("bubbles", 0)), int(st.get("moves", 0)),
+		Time.get_datetime_string_from_unix_time(int(d.timestamp), true)]
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stamp.add_theme_color_override("font_color", textColor)
 	box.add_child(stamp)

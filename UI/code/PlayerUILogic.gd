@@ -12,8 +12,8 @@ extends Control
 @onready var total : Label = $CanvasLayer/CounterPanel/Total
 @onready var tag : Label = $CanvasLayer/CounterPanel/Tag
 @onready var counterPanel : Panel = $CanvasLayer/CounterPanel
-@onready var discPanel : Panel = $CanvasLayer/Disc
-@onready var bubbleCount : Label = $CanvasLayer/Disc/Count
+@onready var discPanel : Panel = $CanvasLayer/CounterPanel/Disc
+@onready var bubbleCount : Label = $CanvasLayer/CounterPanel/Disc/Count
 
 const INK := Color("#1B3A6B")
 const MUTED := Color("#6B7888")

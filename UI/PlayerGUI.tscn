@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sn7i6y7hd1lf"]
 
-[ext_resource type="Script" uid="uid://sw53o7w1vlwr" path="res://UI/PlayerUILogic.gd" id="1_ibxxy"]
+[ext_resource type="Script" uid="uid://sw53o7w1vlwr" path="res://UI/code/PlayerUILogic.gd" id="1_ibxxy"]
 [ext_resource type="Texture2D" uid="uid://hwgcijs3evwt" path="res://UI/icons/save.svg" id="2_3duyu"]
 [ext_resource type="Texture2D" uid="uid://dehpro0sacnry" path="res://UI/icons/pause.svg" id="3_iavge"]
 [ext_resource type="Texture2D" uid="uid://si3s03xtk3ij" path="res://UI/icons/rotate-ccw.svg" id="4_rvq3s"]
@@ -59,6 +59,7 @@ layout_mode = 2
 icon = ExtResource("4_rvq3s")
 
 [node name="CounterPanel" type="Panel" parent="CanvasLayer" unique_id=905047113]
+custom_minimum_size = Vector2(100, 50)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -115,19 +116,20 @@ text = "total"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Disc" type="Panel" parent="CanvasLayer" unique_id=1523027845]
+[node name="Disc" type="Panel" parent="CanvasLayer/CounterPanel" unique_id=1523027845]
 custom_minimum_size = Vector2(55, 55)
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -152.0
-offset_top = 30.0
-offset_right = -105.0
-offset_bottom = 65.0
+offset_top = 27.0
+offset_right = -97.0
+offset_bottom = 82.0
 grow_horizontal = 0
 mouse_filter = 2
 
-[node name="Count" type="Label" parent="CanvasLayer/Disc" unique_id=132590177]
+[node name="Count" type="Label" parent="CanvasLayer/CounterPanel/Disc" unique_id=132590177]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
