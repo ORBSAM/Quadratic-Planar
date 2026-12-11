@@ -10,7 +10,7 @@ extends Node3D
 
 # minimum bubbles, max bubbles
 @export var count_min := 5
-@export var count_max := 10
+@export var count_max := 40
 # where can it go?
 @export var height_range := Vector2(0.8, 2.5)   # world y
 # how big can it get?

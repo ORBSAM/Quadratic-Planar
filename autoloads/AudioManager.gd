@@ -141,7 +141,6 @@ func play_music(track: StringName, fade := 1.0, volume_db := MUSIC_TRIM_DB) -> v
 	if track == _music_name:
 		return
 	var stream := _get_stream(track, _music)
-	print("play_music '", track, "' -> ", _music.get(track), "  ", stream)
 	if stream == null:
 		return
 	_music_name = track

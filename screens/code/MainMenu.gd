@@ -19,6 +19,8 @@ signal start_requested
 @export var settings_scene: PackedScene
 @export var level_select_scene: PackedScene
 
+# store the last level being showcased
+static var _last_showcase := ""
 
 @export var view_size := 16.0          # ortho size; raise to see more of the level
 @export var drift := Vector2(1.2, 0.4) # sideways, up/down
@@ -41,7 +43,9 @@ func _refresh_buttons() -> void:
 # _ready
 # start the main menu. especially the showcase camera.
 func _ready() -> void:
-	var lvl: Level = load(showcase_path).instantiate()
+	var path := _pick_showcase()
+	_last_showcase = path
+	var lvl: Level = load(path).instantiate()
 	lvl.spawn_player = false
 	$Showcase.add_child(lvl)
 
@@ -98,4 +102,22 @@ func _start() -> void:
 	await tw.finished
 	GameManager.reset_run_stats()
 	start_requested.emit()
-	
+
+# _pick_showcase
+# pick the showcase for the background
+func _pick_showcase() -> String:
+	var levels: Array = LevelManager.LEVELS
+
+	# either it's the player's most recent save
+	var slot := SaveManager.latest_slot()
+	if slot != -1:
+		var idx := int(SaveManager.read_slot(slot).get("level_index", -1))
+		if idx >= 0 and idx < levels.size():
+			return levels[idx]
+
+	# or, random, skipping the tutorial and the last level shown
+	var pool: Array = levels.slice(1) if levels.size() > 1 else levels.duplicate()
+	var fresh := pool.filter(func(p: String) -> bool: return p != _last_showcase)
+	if not fresh.is_empty():
+		pool = fresh
+	return pool.pick_random() if not pool.is_empty() else showcase_path

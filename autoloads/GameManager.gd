@@ -200,7 +200,6 @@ func report_move() -> void: moves += 1
 # how many bubbles were popped in this level?
 func report_bubble() -> void:
 	_pending_bubbles += 1
-	print("bubble reported, pending=", _pending_bubbles)
 	_emit_bubbles()
 
 # total_bubbles

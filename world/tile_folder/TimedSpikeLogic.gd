@@ -8,7 +8,7 @@ extends Node3D
 
 @export var up_time := 1.5
 @export var down_time := 1.5
-@export var start_offset := 0.0     # seconds, to desync groups of spikes
+@export var start_offset := 2.0     # seconds, to desync groups of spikes
 @export var warn_time := 0.4        # spikes twitch up a little before they fire
 @export var raise := 0.5            # how far the spikes sink into the tile
 @export var realm := false
