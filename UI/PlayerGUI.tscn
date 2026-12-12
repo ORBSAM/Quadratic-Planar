@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://hwgcijs3evwt" path="res://UI/icons/save.svg" id="2_3duyu"]
 [ext_resource type="Texture2D" uid="uid://dehpro0sacnry" path="res://UI/icons/pause.svg" id="3_iavge"]
 [ext_resource type="Texture2D" uid="uid://si3s03xtk3ij" path="res://UI/icons/rotate-ccw.svg" id="4_rvq3s"]
+[ext_resource type="Texture2D" uid="uid://b1h2n0ktxkd0k" path="res://UI/icons/eye.svg" id="5_fbnwl"]
 [ext_resource type="FontVariation" uid="uid://b6ftvdq7nnkbs" path="res://UI/themes/mono_space_font.tres" id="5_rvq3s"]
 
 [node name="PlayerGUI" type="Control" unique_id=1221063855]
@@ -57,6 +58,14 @@ icon = ExtResource("3_iavge")
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 icon = ExtResource("4_rvq3s")
+
+[node name="View" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=589088806]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("5_fbnwl")
+icon_alignment = 1
+expand_icon = true
 
 [node name="CounterPanel" type="Panel" parent="CanvasLayer" unique_id=905047113]
 custom_minimum_size = Vector2(100, 50)

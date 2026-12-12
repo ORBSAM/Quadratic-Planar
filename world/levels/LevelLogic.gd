@@ -78,6 +78,10 @@ func _ready() -> void:
 	player.level = self
 	add_child(player)
 	player.global_position = spawn.global_position
+	var game_cam := get_node_or_null("Camera3D") as Camera3D
+	if game_cam:
+		game_cam.make_current()
+	
 	
 	var s := LevelManager.pending_state
 	if not s.is_empty():

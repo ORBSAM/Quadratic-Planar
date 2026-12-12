@@ -32,6 +32,9 @@ var _t := 0.0
 var _base_pos: Vector3
 var _look_target: Vector3
 
+var _leaving := false
+
+
 # _refresh_buttons
 # refresh the buttons to see if the game has been beaten
 func _refresh_buttons() -> void:
@@ -50,18 +53,23 @@ func _ready() -> void:
 	$Showcase.add_child(lvl)
 
 	# reuse the level's own camera angle, then hide it
+	var game_cam := lvl.get_node_or_null("Camera3D") as Camera3D
+	if game_cam:
+		game_cam.current = false
+
 	var shot := lvl.get_node_or_null("MenuShot") as Node3D
 	if shot:
 		cam.global_transform = shot.global_transform
 	_base_pos = cam.global_position
 
+	# the menu is leaving the tree, so it must stop reclaiming the camera
+	tree_exiting.connect(func() -> void: _leaving = true)
+
 	# wire up the buttons
 	$UI/Buttons/NewGame.pressed.connect(_start)
 	$UI/Buttons/Quit.pressed.connect(get_tree().quit)
-	# hook up the continue button to make sure that there's slots available
 	$UI/Buttons/Continue.pressed.connect(func() -> void:
 		var i := SaveManager.latest_slot()
-		# if it exists, load slot. otherwise, do nothing
 		if i != -1:
 			GameManager.load_slot(i))
 	$UI/Buttons/Credits.pressed.connect(_open.bind(credits_scene))
@@ -76,6 +84,13 @@ func _ready() -> void:
 	ScreenManager.emptied.connect(func() -> void:
 		$UI/Buttons.show()
 		_refresh_buttons())
+	
+	cam.make_current()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	# if we're not leaving the main menu, then don't reset the camera
+	if is_instance_valid(cam) and is_inside_tree() and not _leaving:
+		cam.make_current()
 
 # _process
 # handle button physics
@@ -96,10 +111,12 @@ func _open(scene: PackedScene) -> void:
 # _start
 # start a brand new game
 func _start() -> void:
+	_leaving = true
+	
 	var tw := create_tween()
 	tw.tween_property(curtain, "color:a", 1.0, 0.4)
-	
 	await tw.finished
+	
 	GameManager.reset_run_stats()
 	start_requested.emit()
 

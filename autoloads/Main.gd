@@ -39,6 +39,7 @@ func show_menu() -> void:
 # when the player leaves a menu
 func leave_menu() -> void:
 	if menu:
+		menu._leaving = true
 		menu.queue_free()
 		menu = null
 	$PlayerGUI/CanvasLayer.visible = true

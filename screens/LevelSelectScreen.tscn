@@ -22,7 +22,7 @@ offset_right = -61.0
 offset_bottom = -44.0
 grow_horizontal = 2
 grow_vertical = 2
-columns = 3
+columns = 4
 
 [node name="SaveIcon" type="TextureRect" parent="Grid" unique_id=1992968395]
 custom_minimum_size = Vector2(250, 200)

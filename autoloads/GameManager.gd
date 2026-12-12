@@ -70,7 +70,6 @@ func request_reload() -> void:
 # pause the game; set the state to paused and make sure that the pause screen
 # is opened
 func pause() -> void:
-	print("pause(): state=", state, " open=", ScreenManager.is_open(), " paused=", get_tree().paused)
 	if state != State.PLAYING or ScreenManager.is_open():
 		return
 	_set_state(State.PAUSED)
@@ -97,6 +96,10 @@ func quit_to_menu() -> void:
 	_run_done = false 
 	ScreenManager.close_all()       # unpauses via emptied
 	LevelManager.unload_level()
+	# free camera when quitting to menu
+	var p := get_tree().get_first_node_in_group("Player")
+	if p and p.fp:
+		p.fp = false
 	get_tree().current_scene.show_menu()
 
 # enter_menu

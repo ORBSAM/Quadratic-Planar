@@ -22,6 +22,7 @@ const LEVELS: Array[String] = [
 	"res://world/levels/Level_06.tscn",
 	"res://world/levels/Level_07.tscn",
 	"res://world/levels/Level_08.tscn",
+	"res://world/levels/Level_09.tscn"
 ]
 
 var pending_state := {}

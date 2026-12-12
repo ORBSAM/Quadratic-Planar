@@ -14,6 +14,7 @@ extends Control
 @onready var counterPanel : Panel = $CanvasLayer/CounterPanel
 @onready var discPanel : Panel = $CanvasLayer/CounterPanel/Disc
 @onready var bubbleCount : Label = $CanvasLayer/CounterPanel/Disc/Count
+@onready var viewButton : Button = $CanvasLayer/HBoxContainer/View
 
 const INK := Color("#1B3A6B")
 const MUTED := Color("#6B7888")
@@ -22,7 +23,7 @@ const MUTED := Color("#6B7888")
 # _ready
 # set up the primary buttons
 func _ready() -> void:
-	for b: Button in [pauseButton, saveButton, reloadButton]:
+	for b: Button in [pauseButton, saveButton, reloadButton, viewButton]:
 		b.focus_mode = Control.FOCUS_NONE   # see note below
 		Keycap.apply(b)
 	_style_plate()
@@ -33,6 +34,11 @@ func _ready() -> void:
 	pauseButton.pressed.connect(GameManager.pause)
 	saveButton.pressed.connect(GameManager.save_current)
 	reloadButton.pressed.connect(GameManager.request_reload)
+	
+	viewButton.pressed.connect(func() -> void:
+		var p := get_tree().get_first_node_in_group("Player")
+		if p:
+			p.toggle_view())
 	
 	LevelManager.level_changed.connect(_on_level_changed)
 

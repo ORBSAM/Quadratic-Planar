@@ -22,7 +22,30 @@ var level: Level
 var is_busy := false
 var dying := false
 
+# first person logic
+var fp := false
+var fp_yaw := 0                  # quarter turns
+var _fp_cam: Camera3D
+var _game_cam: Camera3D
+
 signal grav_changed(g: Vector3i)
+
+# _ready
+# ready the player's FP camera
+func _ready() -> void:
+	_fp_cam = Camera3D.new()
+	_fp_cam.near = 0.05
+	_fp_cam.fov = 80.0
+	level.add_child.call_deferred(_fp_cam)
+	_game_cam = level.get_node_or_null("Camera3D") as Camera3D
+
+# _process
+# process the camera
+func _process(delta: float) -> void:
+	RenderingServer.global_shader_parameter_set("player_pos", global_position)
+	if fp and is_instance_valid(_fp_cam) and _fp_cam.is_inside_tree():
+		_fp_cam.global_position = global_position
+		_fp_cam.rotation.y = lerp_angle(_fp_cam.rotation.y, fp_yaw * PI / 2.0, 1.0 - exp(-12.0 * delta))
 
 # _physics_process
 # handles the movement based on the button pressed
@@ -35,11 +58,11 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_pressed("ui_left"): dir = Vector3.LEFT
 	elif Input.is_action_pressed("ui_up"):   dir = Vector3.FORWARD
 	elif Input.is_action_pressed("ui_down"): dir = Vector3.BACK
-	
-	# set the shader per the player's current position
-	RenderingServer.global_shader_parameter_set("player_pos", global_position)
 
 	if dir != Vector3.ZERO:
+		if fp:
+			# make input relative to where the camera faces, then snap back onto the grid
+			dir = dir.rotated(Vector3.UP, fp_yaw * PI / 2.0).round()
 		_move(dir)
 
 # _move
@@ -142,13 +165,12 @@ func _settle() -> StringName:
 			# level's complete
 			return &"won"
 		# but if the block flips gravity, then flip gravity
-		if below.get("flip_gravity", false):
-			grav = -grav
-			continue              # next pass: no support on the new side, so it falls that way
+		# if below.get("flip_gravity", false):
+		#	grav = -grav
+		#	continue
 		if below.get("slide", false):
 			AudioManager.play(&"ice")
 			return &"slide"
-		else: &"ok"
 	return &"ok"
 
 # _step
@@ -180,6 +202,30 @@ func _snap_to_grid() -> void:
 	t.origin.y = round(t.origin.y / TILE_SIZE - 0.5) * TILE_SIZE + TILE_SIZE * 0.5
 	t.basis = Basis(t.basis.x.round(), t.basis.y.round(), t.basis.z.round())
 	global_transform = t
+
+# toggle_view
+# toggles camera view
+func toggle_view() -> void:
+	if is_busy or dying:
+		return
+	if not fp and grav == Vector3i.UP:
+		return                       # first person is mirrored while flipped
+	fp = not fp
+	if fp:
+		_fp_cam.make_current()
+	elif _game_cam:
+		_game_cam.make_current()
+	$MeshInstance3D.visible = not fp
+
+# _unhandled_input
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_view"):
+		toggle_view()
+	elif fp and not is_busy:
+		if event.is_action_pressed("turn_left"):
+			fp_yaw += 1
+		elif event.is_action_pressed("turn_right"):
+			fp_yaw -= 1
 
 # kill
 # if already dead, ignore. otherwise, proceed with killing/dying.
